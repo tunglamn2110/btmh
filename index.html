@@ -1,0 +1,1278 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BTMH – CRM Voucher Transfer</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;background:#191919;color:#dedede;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}header{position:sticky;top:0;z-index:5;background:#202020;border-bottom:1px solid #393939;padding:12px 22px;display:flex;gap:12px;align-items:center}header strong{flex:1}button,input{font:inherit;color:inherit;background:#292929;border:1px solid #484848;border-radius:7px;padding:5px 12px}button{cursor:pointer}aside{position:fixed;top:65px;bottom:0;width:285px;overflow:auto;border-right:1px solid #383838;padding:20px 12px}aside a{display:block;text-decoration:none;color:#bdbdbd;padding:6px 10px;font-size:13px;line-height:1.5;border-radius:6px}aside a.h1{font-weight:700;color:#eee;margin-top:10px}aside a.h2{padding-left:22px}aside a:hover,aside a.active{background:#333;color:#fff}main{max-width:1050px;margin-left:285px;padding:36px 55px 90px}h1{font-size:26px;line-height:1.35;margin:35px 0 20px}h2{font-size:21px;margin-top:28px}h3{font-size:18px}p{margin:12px 0}a{color:#8ab9ee}table{border-collapse:collapse;width:100%;margin:18px 0;display:table;font-size:15px}th,td{border-bottom:1px solid #444;text-align:left;padding:10px 12px;vertical-align:top}th{background:#252525}code{background:#303030;padding:2px 5px;border-radius:4px}pre{background:#242424;padding:18px;overflow:auto;border-radius:8px}pre code{padding:0;background:none}hr{border:0;border-top:1px solid #444;margin:36px 0}blockquote{border-left:3px solid #888;margin:18px 0;padding:0 16px}.diagram{overflow:auto;padding:18px;background:#202020;border-radius:12px;text-align:center}.diagram svg{max-width:100%;height:auto}body.light{background:#fff;color:#222}body.light header,body.light th,body.light pre,body.light code,body.light button,body.light input{background:#eee;color:#222}body.light aside a{color:#444}body.light aside a:hover,body.light aside a.active{background:#ddd}body.hide aside{display:none}body.hide main{margin:auto}@media(max-width:800px){aside{display:none}main{margin:0;padding:20px}body.show aside{display:block;background:#202020;z-index:6}header strong{font-size:13px}table{display:block;overflow:auto}}@media print{header,aside{display:none}main{margin:0;max-width:none;padding:0}body{background:white;color:black}}aside a[hidden]{display:none}
+:root{--navy:#10366b;--blue:#1765c1;--ink:#20354e;--muted:#526c8a;--paper:#fff;--bg:#edf4fc;--line:#d4e3f4;--soft:#f2f7ff}
+body{background:var(--bg);color:var(--ink);font:15px/1.8 'Segoe UI',Arial,sans-serif}header{background:linear-gradient(110deg,#10366b,#1765c1);color:white;border:0;box-shadow:0 3px 15px #163d7020;padding:14px 24px}header button{background:#ffffff18;border-color:#ffffff55;color:white}aside{background:var(--paper);border-color:var(--line);width:290px;top:65px;padding:22px 14px}aside a{color:var(--muted)}aside a.h1{color:var(--navy);border-top:1px solid var(--line);padding-top:12px}aside a:hover,aside a.active{background:#e2efff;color:#1258aa}aside input{background:var(--soft);border-color:var(--line);color:var(--ink)}main{max-width:1250px;margin-left:290px;padding:32px 48px 90px}h1{background:linear-gradient(110deg,#123b75,#216cc2);color:white;padding:20px 24px;border-radius:12px;font-size:23px;box-shadow:0 5px 15px #1d4d8014}#section-0{font-size:30px;padding:36px 28px;margin-top:0}h2{color:var(--navy);border-left:5px solid #2681df;padding:8px 14px;background:var(--paper);border-radius:0 8px 8px 0}h3{color:var(--blue)}p strong,li strong{color:var(--navy)}a{color:var(--blue)}table{background:var(--paper);border:1px solid var(--line);border-radius:10px;border-collapse:separate;border-spacing:0;overflow:hidden;box-shadow:0 4px 14px #163d700a}th{background:#174d90;color:white;font-weight:600}td{border-color:var(--line);padding:12px 14px}tbody tr:nth-child(even){background:var(--soft)}tbody tr:hover{background:#e5f0ff}code,pre{background:#e3efff;color:#154b89}pre{border:1px solid var(--line)}hr{border-color:var(--line)}blockquote{background:var(--paper);border-color:#2780dc;padding:12px 20px;border-radius:0 8px 8px 0}.diagram{background:var(--paper);border:1px solid var(--line);box-shadow:0 4px 14px #163d700a;padding:24px}.diagram .node path,.diagram .node polygon,.diagram .node ellipse{fill:#e4efff;stroke:#3778bd}.diagram text{fill:#174779}.diagram .edge path{stroke:#6285ad}.diagram .edge polygon{fill:#6285ad;stroke:#6285ad}.scorecell{min-width:150px}.scoretrack{height:8px;border-radius:8px;background:#dce9fa;margin-top:7px;overflow:hidden}.scorefill{height:100%;background:linear-gradient(90deg,#69adfa,#1459ad);border-radius:8px}.scoretotal td{background:#dcecff;font-size:17px}.scoretotal .scoretrack{height:12px}.metricbar{height:10px;background:#dce9fa;border-radius:8px;overflow:hidden;margin-top:7px}.metricbar span{display:block;height:100%;background:#2777d2;border-radius:8px}body.light{--bg:#10243d;--paper:#172f4d;--ink:#e0ecff;--navy:#a9d0ff;--blue:#8fc3ff;--muted:#b4c9e3;--line:#345373;--soft:#203c5e;background:var(--bg);color:var(--ink)}body.light header{background:#123b75;color:white}body.light th{background:#174d90;color:white}body.light aside a{color:var(--muted)}body.light aside a.h1{color:var(--navy)}body.light aside a:hover,body.light aside a.active{background:#294c75;color:white}body.light pre,body.light code,body.light input{background:var(--soft);color:var(--ink)}body.light header button{background:#ffffff18;color:white}body.light tbody tr:hover,body.light .scoretotal td{background:#294c75}body.light .diagram text{fill:#174779}body.light .diagram .edge text{fill:#c1dcff}@media(max-width:800px){main{margin:0;padding:18px}body.show aside{background:var(--paper)}#section-0{font-size:24px;padding:24px}h1{font-size:20px}}@media print{body,body.light{background:white;color:#20354e}main{margin:0;padding:0}h1,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><header><button id="menu">☰</button><strong>BTMH / CRM Odoo / Voucher – Phase 1</strong><button id="theme">◐</button><button onclick="print()">In</button></header><aside><input id="search" placeholder="Tìm trong mục lục" style="width:100%"><a class="h1" href="#section-0">TRANSFER NGHIỆP VỤ CRM ODOO – BẢO TÍN MẠNH HẢI (BTMH)</a><a class="h1" href="#section-1">PHẦN I. HIỂU CRM BASE ODOO</a><a class="h2" href="#section-2">1. CRM Odoo thông thường dùng để làm gì?</a><a class="h2" href="#section-3">2. Các đối tượng dữ liệu base cần biết</a><a class="h2" href="#section-4">3. Odoo base có Voucher không?</a><a class="h1" href="#section-5">PHẦN II. TỔNG QUAN DỰ ÁN BTMH</a><a class="h2" href="#section-6">1. Mục tiêu CRM Phase 1</a><a class="h2" href="#section-7">2. Kiến trúc hệ thống</a><a class="h1" href="#section-8">PHẦN III. TRANSFER TOÀN BỘ NGHIỆP VỤ VOUCHER</a><a class="h2" href="#section-9">1. Voucher tại BTMH là gì?</a><a class="h2" href="#section-10">2. Hai nhóm Voucher</a><a class="h1" href="#section-11">PHẦN IV. CHI TIẾT M01–M07</a><a class="h2" href="#section-12">M01 – Quản lý chương trình và kho mã Voucher</a><a class="h2" href="#section-13">M02 – Xác định tập khách hàng nhận Voucher</a><a class="h2" href="#section-14">M03 – Phát hành Voucher</a><a class="h2" href="#section-15">M04 – Ví quà trên App BTMH</a><a class="h2" href="#section-16">M05 – Xác nhận sử dụng Voucher tại cửa hàng</a><a class="h2" href="#section-17">M06 – Push Notification</a><a class="h2" href="#section-18">M07 – Báo cáo Voucher</a><a class="h1" href="#section-19">PHẦN V. VÒNG ĐỜI VOUCHER</a><a class="h1" href="#section-20">PHẦN VI. THIẾT KẾ CÁC ĐỐI TƯỢNG TRÊN ODOO</a><a class="h1" href="#section-21">PHẦN VII. FIT GAP – BASE ODOO VS BTMH</a><a class="h1" href="#section-22">PHẦN VIII. PHẠM VI CẦN GIỮ CHẶT</a><a class="h1" href="#section-23">PHẦN IX. TIMELINE EM CẦN QUAN TÂM</a><a class="h1" href="#section-24">PHẦN X. ĐÁNH GIÁ ĐỘ KHÓ</a></aside><main><h1 id="section-0">TRANSFER NGHIỆP VỤ CRM ODOO – BẢO TÍN MẠNH HẢI (BTMH)</h1>
+<p><strong>Phạm vi phụ trách BA: Voucher – Phase 1</strong></p>
+<p>Anh đã đọc toàn bộ các sheet trong file <a href="https://chatgpt.com/library?file_id=libfile_654251a8ed5c8191a04724c0863e1ddf&amp;account_id=personal">20261130_BTMH_Timeline_CRM_Phase_1_v4.xlsx</a>, bao gồm Milestone, Timeline tổng thể, Timeline theo chức năng và biên bản họp ngày 10/12.</p>
+<p>Có một điểm em cần hiểu ngay: <strong>CRM của BTMH không phải bài toán CRM bán hàng truyền thống của Odoo.</strong> BTMH đang sử dụng Odoo làm nền tảng quản lý dữ liệu khách hàng tập trung và triển khai hệ thống chăm sóc khách hàng thông qua Voucher trên Mobile App.</p>
+<hr/>
+<h1 id="section-1">PHẦN I. HIỂU CRM BASE ODOO</h1>
+<h2 id="section-2">1. CRM Odoo thông thường dùng để làm gì?</h2>
+<p>CRM (Customer Relationship Management) là hệ thống quản lý quan hệ khách hàng.</p>
+<p>Trong Odoo base, CRM tập trung chủ yếu vào quản lý khách hàng tiềm năng và cơ hội bán hàng.</p>
+<p>Ví dụ, một khách hàng có nhu cầu mua nhẫn cưới:</p>
+<table>
+<thead>
+<tr>
+<th>Giai đoạn</th>
+<th>Nghiệp vụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lead</td>
+<td>Tiếp nhận thông tin khách hàng tiềm năng</td>
+</tr>
+<tr>
+<td>Opportunity</td>
+<td>Xác định khách hàng có nhu cầu mua hàng</td>
+</tr>
+<tr>
+<td>Qualification</td>
+<td>Tìm hiểu nhu cầu, ngân sách</td>
+</tr>
+<tr>
+<td>Proposition</td>
+<td>Tư vấn, gửi báo giá</td>
+</tr>
+<tr>
+<td>Won</td>
+<td>Bán hàng thành công</td>
+</tr>
+<tr>
+<td>Lost</td>
+<td>Không bán hàng thành công</td>
+</tr>
+</tbody>
+</table>
+<p>Odoo hỗ trợ quản lý pipeline, phân công nhân viên kinh doanh, lịch sử tương tác, hoạt động chăm sóc khách hàng và phân tích cơ hội bán hàng. <a href="https://www.odoo.com/documentation/19.0/applications/sales/crm/acquire_leads/convert.html?utm_source=chatgpt.com">Odoo 19.0 documentation</a></p>
+<h2 id="section-3">2. Các đối tượng dữ liệu base cần biết</h2>
+<table>
+<thead>
+<tr>
+<th>Đối tượng</th>
+<th>Technical Model</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contact</td>
+<td><code>res.partner</code></td>
+<td>Hồ sơ khách hàng, đối tác</td>
+</tr>
+<tr>
+<td>Lead / Opportunity</td>
+<td><code>crm.lead</code></td>
+<td>Khách hàng tiềm năng, cơ hội bán hàng</td>
+</tr>
+<tr>
+<td>Sales Team</td>
+<td><code>crm.team</code></td>
+<td>Đội ngũ kinh doanh</td>
+</tr>
+<tr>
+<td>CRM Stage</td>
+<td><code>crm.stage</code></td>
+<td>Giai đoạn bán hàng</td>
+</tr>
+<tr>
+<td>Activity</td>
+<td><code>mail.activity</code></td>
+<td>Công việc cần thực hiện với khách hàng</td>
+</tr>
+<tr>
+<td>Sales Order</td>
+<td><code>sale.order</code></td>
+<td>Đơn bán hàng</td>
+</tr>
+<tr>
+<td>POS Order</td>
+<td><code>pos.order</code></td>
+<td>Giao dịch tại cửa hàng</td>
+</tr>
+<tr>
+<td>User</td>
+<td><code>res.users</code></td>
+<td>Tài khoản người dùng hệ thống</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Đối với phần Voucher của em, model quan trọng nhất là <code>res.partner</code>, không phải <code>crm.lead</code>.</strong></p>
+<p>Bởi vì Voucher được phát cho một khách hàng đã được xác định danh tính, không phải phát cho một cơ hội bán hàng.</p>
+<h2 id="section-4">3. Odoo base có Voucher không?</h2>
+<p><strong>Có. Nhưng không nằm trực tiếp trong module CRM.</strong></p>
+<p>Odoo có tính năng Discount &amp; Loyalty trong hệ sinh thái Sales, POS và eCommerce. <a href="https://www.odoo.com/documentation/19.0/applications/sales/sales/products_prices/loyalty_discount.html?utm_source=chatgpt.com">Odoo 19.0 documentation</a></p>
+<table>
+<thead>
+<tr>
+<th>Program Type</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coupons</td>
+<td>Phiếu giảm giá</td>
+</tr>
+<tr>
+<td>Discount Code</td>
+<td>Mã giảm giá</td>
+</tr>
+<tr>
+<td>Promotions</td>
+<td>Chương trình khuyến mãi</td>
+</tr>
+<tr>
+<td>Loyalty Cards</td>
+<td>Thẻ tích điểm</td>
+</tr>
+<tr>
+<td>Next Order Coupons</td>
+<td>Phiếu giảm giá cho đơn hàng tiếp theo</td>
+</tr>
+<tr>
+<td>Gift Cards</td>
+<td>Thẻ quà tặng</td>
+</tr>
+<tr>
+<td>eWallet</td>
+<td>Ví chứa giá trị thanh toán</td>
+</tr>
+</tbody>
+</table>
+<p>Các model kỹ thuật base nên tìm hiểu khi làm FIT GAP:</p>
+<ul>
+<li><code>loyalty.program</code>: Chương trình ưu đãi.</li>
+<li><code>loyalty.rule</code>: Điều kiện áp dụng.</li>
+<li><code>loyalty.reward</code>: Quyền lợi khách hàng nhận được.</li>
+<li><code>loyalty.card</code>: Thẻ hoặc mã ưu đãi được cấp.</li>
+</ul>
+<p>Odoo cũng hỗ trợ tạo Gift Card cho từng khách hàng và xác định thời hạn hiệu lực. <a href="https://www.odoo.com/documentation/19.0/applications/sales/sales/products_prices/ewallets_giftcards.html?utm_source=chatgpt.com">Odoo 19.0 documentation</a></p>
+<p>Tuy nhiên, bài toán BTMH còn yêu cầu kho mã đối tác, phát hành hàng loạt theo hạng khách hàng, Ví quà trên Mobile App, xác nhận sử dụng qua cổng CRM và tích hợp đa hệ thống. Do đó, không thể mặc định chỉ cài module Loyalty base là đáp ứng được.</p>
+<hr/>
+<h1 id="section-5">PHẦN II. TỔNG QUAN DỰ ÁN BTMH</h1>
+<h2 id="section-6">1. Mục tiêu CRM Phase 1</h2>
+<p>BTMH triển khai Odoo 19 Enterprise với ba nhóm nghiệp vụ chính:</p>
+<table>
+<thead>
+<tr>
+<th>Phân hệ</th>
+<th>Mục đích</th>
+<th>Phạm vi của em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer 360</td>
+<td>Tập trung dữ liệu và lịch sử khách hàng</td>
+<td>Đầu vào</td>
+</tr>
+<tr>
+<td>Customer Ranking</td>
+<td>Tính hạng khách hàng theo chính sách BTMH</td>
+<td>Đầu vào</td>
+</tr>
+<tr>
+<td>Voucher Management</td>
+<td>Quản lý, phát hành và sử dụng Voucher</td>
+<td><strong>Phụ trách chính</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Ba phân hệ này liên kết chặt chẽ với nhau.</p>
+<p>Ví dụ:</p>
+<ol>
+<li>Customer 360 xác định khách hàng Nguyễn Văn A.</li>
+<li>Hệ thống phân hạng xác định A thuộc hạng VIP.</li>
+<li>Marketing thiết lập chương trình phát Voucher cho nhóm VIP.</li>
+<li>CRM phát Voucher cho A.</li>
+<li>A nhận Voucher trên App BTMH.</li>
+<li>A sử dụng Voucher tại cửa hàng.</li>
+<li>CRM ghi nhận Voucher đã sử dụng.</li>
+</ol>
+<h2 id="section-7">2. Kiến trúc hệ thống</h2>
+<div class="diagram"><svg height="425pt" viewbox="0.00 0.00 581.80 424.80" width="582pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(14.4 410.4)">
+<!-- Odoo ERP / POS -->
+<g class="node" id="node1">
+<title>Odoo ERP / POS</title>
+<path d="M108.5,-396C108.5,-396 18.5,-396 18.5,-396 12.5,-396 6.5,-390 6.5,-384 6.5,-384 6.5,-372 6.5,-372 6.5,-366 12.5,-360 18.5,-360 18.5,-360 108.5,-360 108.5,-360 114.5,-360 120.5,-366 120.5,-372 120.5,-372 120.5,-384 120.5,-384 120.5,-390 114.5,-396 108.5,-396" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="63.5" y="-375.2">Odoo ERP / POS</text>
+</g>
+<!-- Customer 360 -->
+<g class="node" id="node2">
+<title>Customer 360</title>
+<path d="M103.5,-324C103.5,-324 23.5,-324 23.5,-324 17.5,-324 11.5,-318 11.5,-312 11.5,-312 11.5,-300 11.5,-300 11.5,-294 17.5,-288 23.5,-288 23.5,-288 103.5,-288 103.5,-288 109.5,-288 115.5,-294 115.5,-300 115.5,-300 115.5,-312 115.5,-312 115.5,-318 109.5,-324 103.5,-324" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="63.5" y="-303.2">Customer 360</text>
+</g>
+<!-- Odoo ERP / POS&#45;&gt;Customer 360 -->
+<g class="edge" id="edge1">
+<title>Odoo ERP / POS-&gt;Customer 360</title>
+<path d="M63.5,-359.7C63.5,-351.98 63.5,-342.71 63.5,-334.11" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="67,-334.1 63.5,-324.1 60,-334.1 67,-334.1" stroke="#8395aa"></polygon>
+</g>
+<!-- Customer Ranking -->
+<g class="node" id="node3">
+<title>Customer Ranking</title>
+<path d="M115,-252C115,-252 12,-252 12,-252 6,-252 0,-246 0,-240 0,-240 0,-228 0,-228 0,-222 6,-216 12,-216 12,-216 115,-216 115,-216 121,-216 127,-222 127,-228 127,-228 127,-240 127,-240 127,-246 121,-252 115,-252" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="63.5" y="-231.2">Customer Ranking</text>
+</g>
+<!-- Customer 360&#45;&gt;Customer Ranking -->
+<g class="edge" id="edge2">
+<title>Customer 360-&gt;Customer Ranking</title>
+<path d="M63.5,-287.7C63.5,-279.98 63.5,-270.71 63.5,-262.11" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="67,-262.1 63.5,-252.1 60,-262.1 67,-262.1" stroke="#8395aa"></polygon>
+</g>
+<!-- Voucher Management -->
+<g class="node" id="node4">
+<title>Voucher Management</title>
+<path d="M309,-180C309,-180 186,-180 186,-180 180,-180 174,-174 174,-168 174,-168 174,-156 174,-156 174,-150 180,-144 186,-144 186,-144 309,-144 309,-144 315,-144 321,-150 321,-156 321,-156 321,-168 321,-168 321,-174 315,-180 309,-180" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="247.5" y="-159.2">Voucher Management</text>
+</g>
+<!-- Customer Ranking&#45;&gt;Voucher Management -->
+<g class="edge" id="edge3">
+<title>Customer Ranking-&gt;Voucher Management</title>
+<path d="M108.51,-215.88C134,-206.18 166.07,-193.98 192.98,-183.74" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="194.53,-186.9 202.63,-180.07 192.04,-180.35 194.53,-186.9" stroke="#8395aa"></polygon>
+</g>
+<!-- Backend Mobile App -->
+<g class="node" id="node6">
+<title>Backend Mobile App</title>
+<path d="M304.5,-108C304.5,-108 190.5,-108 190.5,-108 184.5,-108 178.5,-102 178.5,-96 178.5,-96 178.5,-84 178.5,-84 178.5,-78 184.5,-72 190.5,-72 190.5,-72 304.5,-72 304.5,-72 310.5,-72 316.5,-78 316.5,-84 316.5,-84 316.5,-96 316.5,-96 316.5,-102 310.5,-108 304.5,-108" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="247.5" y="-87.2">Backend Mobile App</text>
+</g>
+<!-- Voucher Management&#45;&gt;Backend Mobile App -->
+<g class="edge" id="edge5">
+<title>Voucher Management-&gt;Backend Mobile App</title>
+<path d="M247.5,-143.7C247.5,-135.98 247.5,-126.71 247.5,-118.11" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="251,-118.1 247.5,-108.1 244,-118.1 251,-118.1" stroke="#8395aa"></polygon>
+</g>
+<!-- Nhà cung cấp Voucher đối tác -->
+<g class="node" id="node5">
+<title>Nhà cung cấp Voucher đối tác</title>
+<path d="M331,-252C331,-252 164,-252 164,-252 158,-252 152,-246 152,-240 152,-240 152,-228 152,-228 152,-222 158,-216 164,-216 164,-216 331,-216 331,-216 337,-216 343,-222 343,-228 343,-228 343,-240 343,-240 343,-246 337,-252 331,-252" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="247.5" y="-231.2">Nhà cung cấp Voucher đối tác</text>
+</g>
+<!-- Nhà cung cấp Voucher đối tác&#45;&gt;Voucher Management -->
+<g class="edge" id="edge4">
+<title>Nhà cung cấp Voucher đối tác-&gt;Voucher Management</title>
+<path d="M247.5,-215.7C247.5,-207.98 247.5,-198.71 247.5,-190.11" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="251,-190.1 247.5,-180.1 244,-190.1 251,-190.1" stroke="#8395aa"></polygon>
+</g>
+<!-- Mobile App BTMH &#45; Ví quà -->
+<g class="node" id="node7">
+<title>Mobile App BTMH - Ví quà</title>
+<path d="M320,-36C320,-36 175,-36 175,-36 169,-36 163,-30 163,-24 163,-24 163,-12 163,-12 163,-6 169,0 175,0 175,0 320,0 320,0 326,0 332,-6 332,-12 332,-12 332,-24 332,-24 332,-30 326,-36 320,-36" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="247.5" y="-15.2">Mobile App BTMH - Ví quà</text>
+</g>
+<!-- Backend Mobile App&#45;&gt;Mobile App BTMH &#45; Ví quà -->
+<g class="edge" id="edge6">
+<title>Backend Mobile App-&gt;Mobile App BTMH - Ví quà</title>
+<path d="M247.5,-71.7C247.5,-63.98 247.5,-54.71 247.5,-46.11" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="251,-46.1 247.5,-36.1 244,-46.1 251,-46.1" stroke="#8395aa"></polygon>
+</g>
+<!-- Nhân viên cửa hàng -->
+<g class="node" id="node8">
+<title>Nhân viên cửa hàng</title>
+<path d="M516.5,-324C516.5,-324 404.5,-324 404.5,-324 398.5,-324 392.5,-318 392.5,-312 392.5,-312 392.5,-300 392.5,-300 392.5,-294 398.5,-288 404.5,-288 404.5,-288 516.5,-288 516.5,-288 522.5,-288 528.5,-294 528.5,-300 528.5,-300 528.5,-312 528.5,-312 528.5,-318 522.5,-324 516.5,-324" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="460.5" y="-303.2">Nhân viên cửa hàng</text>
+</g>
+<!-- Cổng xác nhận Voucher CRM -->
+<g class="node" id="node9">
+<title>Cổng xác nhận Voucher CRM</title>
+<path d="M541,-252C541,-252 380,-252 380,-252 374,-252 368,-246 368,-240 368,-240 368,-228 368,-228 368,-222 374,-216 380,-216 380,-216 541,-216 541,-216 547,-216 553,-222 553,-228 553,-228 553,-240 553,-240 553,-246 547,-252 541,-252" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="460.5" y="-231.2">Cổng xác nhận Voucher CRM</text>
+</g>
+<!-- Nhân viên cửa hàng&#45;&gt;Cổng xác nhận Voucher CRM -->
+<g class="edge" id="edge7">
+<title>Nhân viên cửa hàng-&gt;Cổng xác nhận Voucher CRM</title>
+<path d="M460.5,-287.7C460.5,-279.98 460.5,-270.71 460.5,-262.11" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="464,-262.1 460.5,-252.1 457,-262.1 464,-262.1" stroke="#8395aa"></polygon>
+</g>
+<!-- Cổng xác nhận Voucher CRM&#45;&gt;Voucher Management -->
+<g class="edge" id="edge8">
+<title>Cổng xác nhận Voucher CRM-&gt;Voucher Management</title>
+<path d="M408.67,-215.97C378.65,-206.1 340.68,-193.62 309.13,-183.25" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="310.16,-179.91 299.57,-180.11 307.97,-186.56 310.16,-179.91" stroke="#8395aa"></polygon>
+</g>
+</g>
+</svg>
+</div>
+<p>Trong Phase 1, CRM là hệ thống trung tâm quản lý việc phát hành và ghi nhận sử dụng Voucher In-house.</p>
+<p>App BTMH chủ yếu là nơi khách hàng nhận, xem và xuất trình Voucher. Backend App trao đổi dữ liệu với CRM thông qua API.</p>
+<hr/>
+<h1 id="section-8">PHẦN III. TRANSFER TOÀN BỘ NGHIỆP VỤ VOUCHER</h1>
+<h2 id="section-9">1. Voucher tại BTMH là gì?</h2>
+<p>Voucher là một quyền lợi được cấp cho khách hàng và có thể sử dụng khi đáp ứng các điều kiện nhất định.</p>
+<p>Ví dụ minh họa:</p>
+<table>
+<thead>
+<tr>
+<th>Thông tin</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chương trình</td>
+<td>Tri ân khách hàng VIP dịp Tết 2027</td>
+</tr>
+<tr>
+<td>Quyền lợi</td>
+<td>Giảm 500.000 VNĐ</td>
+</tr>
+<tr>
+<td>Đối tượng</td>
+<td>Khách hàng hạng VIP</td>
+</tr>
+<tr>
+<td>Số lượng</td>
+<td>5.000 Voucher</td>
+</tr>
+<tr>
+<td>Hiệu lực</td>
+<td>06/01 – 31/01/2027</td>
+</tr>
+<tr>
+<td>Kênh nhận</td>
+<td>App BTMH</td>
+</tr>
+<tr>
+<td>Kênh sử dụng</td>
+<td>Cửa hàng BTMH</td>
+</tr>
+<tr>
+<td>Giới hạn</td>
+<td>Một lần sử dụng</td>
+</tr>
+</tbody>
+</table>
+<p>Đây là ví dụ để hiểu nghiệp vụ, chưa phải chính sách Voucher thực tế đã được BTMH phê duyệt.</p>
+<h2 id="section-10">2. Hai nhóm Voucher</h2>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Voucher In-house</th>
+<th>Voucher đối tác</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đơn vị cung cấp</td>
+<td>BTMH</td>
+<td>Nhà cung cấp bên ngoài</td>
+</tr>
+<tr>
+<td>Nguồn mã</td>
+<td>Kho mã BTMH quản lý</td>
+<td>Import hoặc lấy từ API đối tác</td>
+</tr>
+<tr>
+<td>Nơi sử dụng</td>
+<td>Cửa hàng BTMH</td>
+<td>Theo chính sách đối tác</td>
+</tr>
+<tr>
+<td>Xác nhận sử dụng</td>
+<td>Cổng CRM trong Phase 1</td>
+<td>Phụ thuộc cơ chế của đối tác</td>
+</tr>
+<tr>
+<td>Phạm vi triển khai</td>
+<td>Chính thức Phase 1</td>
+<td>Tích hợp API có điều kiện</td>
+</tr>
+</tbody>
+</table>
+<p>Nếu chưa lựa chọn được nhà cung cấp đối tác hoặc chưa có tài liệu API, timeline cho phép phương án import Excel/CSV và nghiệm thu tích hợp API đối tác riêng.</p>
+<hr/>
+<h1 id="section-11">PHẦN IV. CHI TIẾT M01–M07</h1>
+<p>Timeline xác định bảy nhóm nghiệp vụ Voucher như sau. M02 và M03 đang được gộp trong một đầu việc, nên việc tách chi tiết bên dưới là cách anh phân tích để em dễ tiếp nhận.</p>
+<h2 id="section-12">M01 – Quản lý chương trình và kho mã Voucher</h2>
+<h3>1. Chương trình Voucher</h3>
+<p>Đây là nơi Marketing thiết lập chính sách của một chương trình.</p>
+<p>Các trường BA cần xem xét:</p>
+<table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Program Code</td>
+<td>Mã chương trình</td>
+</tr>
+<tr>
+<td>Program Name</td>
+<td>Tên chương trình</td>
+</tr>
+<tr>
+<td>Voucher Type</td>
+<td>In-house / Partner</td>
+</tr>
+<tr>
+<td>Partner</td>
+<td>Nhà cung cấp Voucher</td>
+</tr>
+<tr>
+<td>Reward Type</td>
+<td>Loại quyền lợi</td>
+</tr>
+<tr>
+<td>Reward Value</td>
+<td>Giá trị quyền lợi</td>
+</tr>
+<tr>
+<td>Valid From / To</td>
+<td>Thời hạn hiệu lực</td>
+</tr>
+<tr>
+<td>Usage Conditions</td>
+<td>Điều kiện sử dụng</td>
+</tr>
+<tr>
+<td>Quantity</td>
+<td>Số lượng Voucher</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Trạng thái chương trình</td>
+</tr>
+</tbody>
+</table>
+<h3>2. Kho mã Voucher</h3>
+<p>Một chương trình có thể chứa nhiều mã Voucher riêng biệt.</p>
+<table>
+<thead>
+<tr>
+<th>Voucher Code</th>
+<th>Chương trình</th>
+<th>Khách hàng</th>
+<th>Trạng thái</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BTMH0001</td>
+<td>Tri ân VIP</td>
+<td>Nguyễn Văn A</td>
+<td>Đã phát</td>
+</tr>
+<tr>
+<td>BTMH0002</td>
+<td>Tri ân VIP</td>
+<td>Trần Thị B</td>
+<td>Đã sử dụng</td>
+</tr>
+<tr>
+<td>BTMH0003</td>
+<td>Tri ân VIP</td>
+<td>Chưa cấp</td>
+<td>Chưa phát</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phải phân biệt chương trình Voucher với từng Voucher cụ thể.</strong></p>
+<ul>
+<li>Chương trình: quy định quyền lợi và điều kiện sử dụng.</li>
+<li>Voucher: một mã cụ thể được cấp và theo dõi trong hệ thống.</li>
+</ul>
+<h3>3. Import kho mã</h3>
+<p>Theo timeline, hệ thống cần hỗ trợ:</p>
+<ul>
+<li>Import Excel/CSV.</li>
+<li>Quản lý kho mã In-house.</li>
+<li>Phân quyền người dùng.</li>
+<li>Audit Log.</li>
+<li>Chuẩn hóa dữ liệu Voucher.</li>
+<li>Adapter Multi-Partner.</li>
+</ul>
+<h3>4. Adapter Multi-Partner là gì?</h3>
+<p>Đây là cơ chế cho phép CRM kết nối với nhiều nhà cung cấp Voucher mà không phải viết lại toàn bộ luồng nghiệp vụ mỗi khi thay đổi đối tác.</p>
+<pre><code>                       CRM Voucher
+                            │
+                  Multi-Partner Adapter
+                   ┌────────┼────────┐
+                   │        │        │
+               Partner A Partner B Partner C
+</code></pre>
+<p>Mỗi đối tác có thể có API, định dạng mã và trạng thái khác nhau. Adapter có nhiệm vụ chuyển dữ liệu của từng đối tác về một cấu trúc thống nhất mà CRM sử dụng được.</p>
+<hr/>
+<h2 id="section-13">M02 – Xác định tập khách hàng nhận Voucher</h2>
+<p>Marketing cần lựa chọn nhóm khách hàng được nhận quyền lợi.</p>
+<p>Ví dụ:</p>
+<pre><code>Chương trình: Tri ân khách hàng VIP
+
+Điều kiện:
+Hạng khách hàng = VIP
+
+Kết quả:
+1.250 khách hàng phù hợp
+</code></pre>
+<p>Dữ liệu khách hàng được lấy từ Customer 360 và kết quả phân hạng.</p>
+<p>Các câu hỏi BA cần chốt:</p>
+<ul>
+<li>Tập khách hàng được xác định tại thời điểm tạo chiến dịch hay tại thời điểm phát Voucher?</li>
+<li>Nếu khách hàng thay đổi hạng trước ngày phát thì xử lý thế nào?</li>
+<li>Có được chọn thêm hoặc loại trừ khách hàng bằng tay không?</li>
+<li>Khách hàng chưa cài App có được cấp Voucher không?</li>
+<li>Một khách hàng được nhận tối đa bao nhiêu Voucher trong cùng chương trình?</li>
+</ul>
+<p>Timeline chỉ xác nhận việc lọc tập khách hàng theo hạng. <strong>Phân nhóm khách hàng tự động nằm ngoài phạm vi Phase 1.</strong></p>
+<hr/>
+<h2 id="section-14">M03 – Phát hành Voucher</h2>
+<p>Sau khi có chương trình, kho mã và tập khách hàng, CRM thực hiện phát Voucher.</p>
+<p>Các chức năng trong timeline:</p>
+<ul>
+<li>Phát Voucher ngay.</li>
+<li>Phát Voucher theo lịch.</li>
+<li>Retry khi phát thất bại.</li>
+<li>Thu hồi Voucher.</li>
+</ul>
+<p>Ví dụ:</p>
+<p>Marketing tạo chương trình có 1.000 mã và xác định 800 khách hàng phù hợp.</p>
+<p>Sau khi phát:</p>
+<table>
+<thead>
+<tr>
+<th>Chỉ tiêu</th>
+<th>Số lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mã ban đầu</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>Khách hàng mục tiêu</td>
+<td>800</td>
+</tr>
+<tr>
+<td>Phát thành công</td>
+<td>795</td>
+</tr>
+<tr>
+<td>Phát thất bại</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Mã chưa phát</td>
+<td>205</td>
+</tr>
+</tbody>
+</table>
+<p>Chức năng Retry cần đảm bảo 5 khách hàng thất bại được xử lý lại mà không làm 795 khách hàng còn lại nhận Voucher lần thứ hai.</p>
+<p>Đây là bài toán <strong>chống cấp trùng</strong>, bắt buộc phải nghĩ tới khi thiết kế FS.</p>
+<hr/>
+<h2 id="section-15">M04 – Ví quà trên App BTMH</h2>
+<p>Ví quà là màn hình giúp khách hàng xem các Voucher mình được cấp.</p>
+<p>Không nên nhầm Ví quà với eWallet của Odoo. Phạm vi được mô tả ở đây là quản lý và hiển thị Voucher, không mặc định là ví tiền điện tử.</p>
+<p>CRM cần cung cấp API để App hiển thị:</p>
+<ul>
+<li>Danh sách Voucher khách hàng sở hữu.</li>
+<li>Thông tin chi tiết Voucher.</li>
+<li>Thời hạn hiệu lực.</li>
+<li>Điều kiện sử dụng.</li>
+<li>Trạng thái.</li>
+<li>Mã Voucher hoặc QR Code.</li>
+</ul>
+<p>Ví dụ một khách hàng mở App có thể thấy:</p>
+<table>
+<thead>
+<tr>
+<th>Voucher</th>
+<th>Hiệu lực</th>
+<th>Trạng thái</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ưu đãi sinh nhật</td>
+<td>31/12/2026</td>
+<td>Có thể sử dụng</td>
+</tr>
+<tr>
+<td>Tri ân VIP</td>
+<td>31/01/2027</td>
+<td>Có thể sử dụng</td>
+</tr>
+<tr>
+<td>Quà Noel</td>
+<td>25/12/2026</td>
+<td>Đã sử dụng</td>
+</tr>
+</tbody>
+</table>
+<p>Một yêu cầu quan trọng là khách hàng chỉ được xem Voucher thuộc quyền sở hữu của mình.</p>
+<hr/>
+<h2 id="section-16">M05 – Xác nhận sử dụng Voucher tại cửa hàng</h2>
+<p>Đây là phần anh đánh giá khó nhất về logic giao dịch.</p>
+<p>Trong Phase 1, nhân viên cửa hàng xác nhận sử dụng Voucher <strong>trên cổng CRM</strong>, chưa tích hợp trực tiếp với POS/Odoo ERP.</p>
+<div class="diagram"><svg height="513pt" viewbox="0.00 0.00 395.80 512.80" width="396pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(14.4 498.4)">
+<!-- Khách hàng xuất trình Voucher trên App -->
+<g class="node" id="node1">
+<title>Khách hàng xuất trình Voucher trên App</title>
+<path d="M240,-484C240,-484 16,-484 16,-484 10,-484 4,-478 4,-472 4,-472 4,-460 4,-460 4,-454 10,-448 16,-448 16,-448 240,-448 240,-448 246,-448 252,-454 252,-460 252,-460 252,-472 252,-472 252,-478 246,-484 240,-484" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="128" y="-463.2">Khách hàng xuất trình Voucher trên App</text>
+</g>
+<!-- Nhân viên quét QR hoặc tra mã trên CRM -->
+<g class="node" id="node2">
+<title>Nhân viên quét QR hoặc tra mã trên CRM</title>
+<path d="M244,-411C244,-411 12,-411 12,-411 6,-411 0,-405 0,-399 0,-399 0,-387 0,-387 0,-381 6,-375 12,-375 12,-375 244,-375 244,-375 250,-375 256,-381 256,-387 256,-387 256,-399 256,-399 256,-405 250,-411 244,-411" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="128" y="-390.2">Nhân viên quét QR hoặc tra mã trên CRM</text>
+</g>
+<!-- Khách hàng xuất trình Voucher trên App&#45;&gt;Nhân viên quét QR hoặc tra mã trên CRM -->
+<g class="edge" id="edge1">
+<title>Khách hàng xuất trình Voucher trên App-&gt;Nhân viên quét QR hoặc tra mã trên CRM</title>
+<path d="M128,-447.81C128,-439.79 128,-430.05 128,-421.07" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="131.5,-421.03 128,-411.03 124.5,-421.03 131.5,-421.03" stroke="#8395aa"></polygon>
+</g>
+<!-- Kiểm tra Voucher -->
+<g class="node" id="node3">
+<title>Kiểm tra Voucher</title>
+<path d="M177,-338C177,-338 79,-338 79,-338 73,-338 67,-332 67,-326 67,-326 67,-314 67,-314 67,-308 73,-302 79,-302 79,-302 177,-302 177,-302 183,-302 189,-308 189,-314 189,-314 189,-326 189,-326 189,-332 183,-338 177,-338" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="128" y="-317.2">Kiểm tra Voucher</text>
+</g>
+<!-- Nhân viên quét QR hoặc tra mã trên CRM&#45;&gt;Kiểm tra Voucher -->
+<g class="edge" id="edge2">
+<title>Nhân viên quét QR hoặc tra mã trên CRM-&gt;Kiểm tra Voucher</title>
+<path d="M128,-374.81C128,-366.79 128,-357.05 128,-348.07" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="131.5,-348.03 128,-338.03 124.5,-348.03 131.5,-348.03" stroke="#8395aa"></polygon>
+</g>
+<!-- Từ chối và hiển thị lý do -->
+<g class="node" id="node4">
+<title>Từ chối và hiển thị lý do</title>
+<path d="M148.5,-255C148.5,-255 13.5,-255 13.5,-255 7.5,-255 1.5,-249 1.5,-243 1.5,-243 1.5,-231 1.5,-231 1.5,-225 7.5,-219 13.5,-219 13.5,-219 148.5,-219 148.5,-219 154.5,-219 160.5,-225 160.5,-231 160.5,-231 160.5,-243 160.5,-243 160.5,-249 154.5,-255 148.5,-255" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="81" y="-234.2">Từ chối và hiển thị lý do</text>
+</g>
+<!-- Kiểm tra Voucher&#45;&gt;Từ chối và hiển thị lý do -->
+<g class="edge" id="edge3">
+<title>Kiểm tra Voucher-&gt;Từ chối và hiển thị lý do</title>
+<path d="M118.03,-301.82C111.68,-290.87 103.32,-276.46 96.15,-264.11" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="99,-262.05 90.95,-255.15 92.94,-265.56 99,-262.05" stroke="#8395aa"></polygon>
+<text fill="#aabbd0" font-family="DejaVu Sans" font-size="10.00" text-anchor="middle" x="140" y="-276">Không hợp lệ</text>
+</g>
+<!-- Xác nhận sử dụng -->
+<g class="node" id="node5">
+<title>Xác nhận sử dụng</title>
+<path d="M298.5,-255C298.5,-255 197.5,-255 197.5,-255 191.5,-255 185.5,-249 185.5,-243 185.5,-243 185.5,-231 185.5,-231 185.5,-225 191.5,-219 197.5,-219 197.5,-219 298.5,-219 298.5,-219 304.5,-219 310.5,-225 310.5,-231 310.5,-231 310.5,-243 310.5,-243 310.5,-249 304.5,-255 298.5,-255" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="248" y="-234.2">Xác nhận sử dụng</text>
+</g>
+<!-- Kiểm tra Voucher&#45;&gt;Xác nhận sử dụng -->
+<g class="edge" id="edge4">
+<title>Kiểm tra Voucher-&gt;Xác nhận sử dụng</title>
+<path d="M153.45,-301.82C171.11,-289.9 194.83,-273.89 214.09,-260.89" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="216.26,-263.65 222.59,-255.15 212.34,-257.85 216.26,-263.65" stroke="#8395aa"></polygon>
+<text fill="#aabbd0" font-family="DejaVu Sans" font-size="10.00" text-anchor="middle" x="211" y="-276">Hợp lệ</text>
+</g>
+<!-- CRM ghi nhận giao dịch -->
+<g class="node" id="node6">
+<title>CRM ghi nhận giao dịch</title>
+<path d="M314,-182C314,-182 182,-182 182,-182 176,-182 170,-176 170,-170 170,-170 170,-158 170,-158 170,-152 176,-146 182,-146 182,-146 314,-146 314,-146 320,-146 326,-152 326,-158 326,-158 326,-170 326,-170 326,-176 320,-182 314,-182" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="248" y="-161.2">CRM ghi nhận giao dịch</text>
+</g>
+<!-- Xác nhận sử dụng&#45;&gt;CRM ghi nhận giao dịch -->
+<g class="edge" id="edge5">
+<title>Xác nhận sử dụng-&gt;CRM ghi nhận giao dịch</title>
+<path d="M248,-218.81C248,-210.79 248,-201.05 248,-192.07" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="251.5,-192.03 248,-182.03 244.5,-192.03 251.5,-192.03" stroke="#8395aa"></polygon>
+</g>
+<!-- Voucher chuyển trạng thái Đã sử dụng -->
+<g class="node" id="node7">
+<title>Voucher chuyển trạng thái Đã sử dụng</title>
+<path d="M355,-109C355,-109 141,-109 141,-109 135,-109 129,-103 129,-97 129,-97 129,-85 129,-85 129,-79 135,-73 141,-73 141,-73 355,-73 355,-73 361,-73 367,-79 367,-85 367,-85 367,-97 367,-97 367,-103 361,-109 355,-109" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="248" y="-88.2">Voucher chuyển trạng thái Đã sử dụng</text>
+</g>
+<!-- CRM ghi nhận giao dịch&#45;&gt;Voucher chuyển trạng thái Đã sử dụng -->
+<g class="edge" id="edge6">
+<title>CRM ghi nhận giao dịch-&gt;Voucher chuyển trạng thái Đã sử dụng</title>
+<path d="M248,-145.81C248,-137.79 248,-128.05 248,-119.07" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="251.5,-119.03 248,-109.03 244.5,-119.03 251.5,-119.03" stroke="#8395aa"></polygon>
+</g>
+<!-- App cập nhật trạng thái -->
+<g class="node" id="node8">
+<title>App cập nhật trạng thái</title>
+<path d="M314.5,-36C314.5,-36 181.5,-36 181.5,-36 175.5,-36 169.5,-30 169.5,-24 169.5,-24 169.5,-12 169.5,-12 169.5,-6 175.5,0 181.5,0 181.5,0 314.5,0 314.5,0 320.5,0 326.5,-6 326.5,-12 326.5,-12 326.5,-24 326.5,-24 326.5,-30 320.5,-36 314.5,-36" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="248" y="-15.2">App cập nhật trạng thái</text>
+</g>
+<!-- Voucher chuyển trạng thái Đã sử dụng&#45;&gt;App cập nhật trạng thái -->
+<g class="edge" id="edge7">
+<title>Voucher chuyển trạng thái Đã sử dụng-&gt;App cập nhật trạng thái</title>
+<path d="M248,-72.81C248,-64.79 248,-55.05 248,-46.07" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="251.5,-46.03 248,-36.03 244.5,-46.03 251.5,-46.03" stroke="#8395aa"></polygon>
+</g>
+</g>
+</svg>
+</div>
+<p>CRM cần kiểm tra:</p>
+<ul>
+<li>Voucher có tồn tại không?</li>
+<li>Voucher đã được cấp chưa?</li>
+<li>Còn hiệu lực không?</li>
+<li>Đã được sử dụng chưa?</li>
+<li>Có bị thu hồi không?</li>
+<li>Có đáp ứng điều kiện áp dụng không?</li>
+</ul>
+<p>Ngoài việc xác nhận sử dụng, timeline còn yêu cầu xử lý hủy/hoàn sử dụng.</p>
+<p><strong>Case đặc biệt cần test:</strong> Hai nhân viên tại hai cửa hàng đồng thời xác nhận cùng một Voucher. Hệ thống chỉ được phép ghi nhận một giao dịch sử dụng thành công.</p>
+<hr/>
+<h2 id="section-17">M06 – Push Notification</h2>
+<p>CRM tạo trigger thông báo và phối hợp với Backend App để gửi Push Notification.</p>
+<p>Ví dụ:</p>
+<blockquote>
+<p>Bạn vừa nhận được Voucher tri ân khách hàng VIP trị giá 500.000 VNĐ. Xem ngay trong Ví quà.</p>
+</blockquote>
+<p>Timeline chỉ yêu cầu Push cơ bản. Những loại thông báo nâng cao như nhắc sắp hết hạn hoặc gửi lại theo hành vi khách hàng cần xác nhận thêm, không tự đưa vào phạm vi.</p>
+<h2 id="section-18">M07 – Báo cáo Voucher</h2>
+<p>Marketing cần theo dõi hiệu quả phát hành và sử dụng Voucher.</p>
+<p>Các chỉ tiêu đề xuất:</p>
+<table>
+<thead>
+<tr>
+<th>Chỉ tiêu</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Codes</td>
+<td>Tổng mã Voucher</td>
+</tr>
+<tr>
+<td>Available Codes</td>
+<td>Mã chưa cấp, còn khả dụng</td>
+</tr>
+<tr>
+<td>Issued</td>
+<td>Đã phát hành</td>
+</tr>
+<tr>
+<td>Redeemed</td>
+<td>Đã sử dụng</td>
+</tr>
+<tr>
+<td>Expired</td>
+<td>Hết hạn</td>
+</tr>
+<tr>
+<td>Revoked</td>
+<td>Đã thu hồi</td>
+</tr>
+<tr>
+<td>Issue Failed</td>
+<td>Phát thất bại</td>
+</tr>
+<tr>
+<td>Redemption Rate</td>
+<td>Tỷ lệ sử dụng</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ:</p>
+<ul>
+<li>Đã phát: 1.000 Voucher.</li>
+<li>Đã sử dụng: 350 Voucher.</li>
+<li>Tỷ lệ sử dụng: 35%.</li>
+</ul>
+<p>Cần thống nhất mẫu số và cách xử lý trường hợp hủy/hoàn khi đặc tả báo cáo.</p>
+<hr/>
+<h1 id="section-19">PHẦN V. VÒNG ĐỜI VOUCHER</h1>
+<p>Anh đề xuất em hình dung vòng đời của một mã Voucher như sau:</p>
+<div class="diagram"><svg height="231pt" viewbox="0.00 0.00 529.93 230.80" width="530pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(14.4 216.4)">
+<!-- Available -->
+<g class="node" id="node1">
+<title>Available</title>
+<path d="M430.13,-202C430.13,-202 378.13,-202 378.13,-202 372.13,-202 366.13,-196 366.13,-190 366.13,-190 366.13,-178 366.13,-178 366.13,-172 372.13,-166 378.13,-166 378.13,-166 430.13,-166 430.13,-166 436.13,-166 442.13,-172 442.13,-178 442.13,-178 442.13,-190 442.13,-190 442.13,-196 436.13,-202 430.13,-202" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="404.13" y="-181.2">Available</text>
+</g>
+<!-- Issued -->
+<g class="node" id="node2">
+<title>Issued</title>
+<path d="M361.13,-119C361.13,-119 323.13,-119 323.13,-119 317.13,-119 311.13,-113 311.13,-107 311.13,-107 311.13,-95 311.13,-95 311.13,-89 317.13,-83 323.13,-83 323.13,-83 361.13,-83 361.13,-83 367.13,-83 373.13,-89 373.13,-95 373.13,-95 373.13,-107 373.13,-107 373.13,-113 367.13,-119 361.13,-119" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="342.13" y="-98.2">Issued</text>
+</g>
+<!-- Available&#45;&gt;Issued -->
+<g class="edge" id="edge1">
+<title>Available-&gt;Issued</title>
+<path d="M384.39,-165.77C378.79,-160.38 372.92,-154.21 368.13,-148 363.43,-141.91 359.02,-134.87 355.21,-128.16" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="358.27,-126.45 350.43,-119.33 352.12,-129.79 358.27,-126.45" stroke="#8395aa"></polygon>
+<text fill="#aabbd0" font-family="DejaVu Sans" font-size="10.00" text-anchor="middle" x="407.63" y="-140">Phát thành công</text>
+</g>
+<!-- Expired -->
+<g class="node" id="node5">
+<title>Expired</title>
+<path d="M474.13,-36C474.13,-36 430.13,-36 430.13,-36 424.13,-36 418.13,-30 418.13,-24 418.13,-24 418.13,-12 418.13,-12 418.13,-6 424.13,0 430.13,0 430.13,0 474.13,0 474.13,0 480.13,0 486.13,-6 486.13,-12 486.13,-12 486.13,-24 486.13,-24 486.13,-30 480.13,-36 474.13,-36" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="452.13" y="-15.2">Expired</text>
+</g>
+<!-- Available&#45;&gt;Expired -->
+<g class="edge" id="edge5">
+<title>Available-&gt;Expired</title>
+<path d="M434.11,-165.77C440.13,-160.84 445.66,-154.9 449.13,-148 465.23,-116.03 462.4,-73.71 458,-46.42" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="461.41,-45.63 456.21,-36.4 454.52,-46.86 461.41,-45.63" stroke="#8395aa"></polygon>
+<text fill="#aabbd0" font-family="DejaVu Sans" font-size="10.00" text-anchor="middle" x="481.63" y="-98.5">Hết hạn</text>
+</g>
+<!-- Redeemed -->
+<g class="node" id="node3">
+<title>Redeemed</title>
+<path d="M94.63,-36C94.63,-36 33.63,-36 33.63,-36 27.63,-36 21.63,-30 21.63,-24 21.63,-24 21.63,-12 21.63,-12 21.63,-6 27.63,0 33.63,0 33.63,0 94.63,0 94.63,0 100.63,0 106.63,-6 106.63,-12 106.63,-12 106.63,-24 106.63,-24 106.63,-30 100.63,-36 94.63,-36" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="64.13" y="-15.2">Redeemed</text>
+</g>
+<!-- Issued&#45;&gt;Redeemed -->
+<g class="edge" id="edge2">
+<title>Issued-&gt;Redeemed</title>
+<path d="M311.11,-99.11C231.44,-96.5 24.5,-87.59 4.13,-65 -4.22,-55.74 1.88,-47.03 12.86,-39.72" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="14.69,-42.71 21.58,-34.66 11.17,-36.65 14.69,-42.71" stroke="#8395aa"></polygon>
+<text fill="#aabbd0" font-family="DejaVu Sans" font-size="10.00" text-anchor="middle" x="47.63" y="-57">Xác nhận sử dụng</text>
+</g>
+<!-- Revoked -->
+<g class="node" id="node4">
+<title>Revoked</title>
+<path d="M367.13,-36C367.13,-36 317.13,-36 317.13,-36 311.13,-36 305.13,-30 305.13,-24 305.13,-24 305.13,-12 305.13,-12 305.13,-6 311.13,0 317.13,0 317.13,0 367.13,0 367.13,0 373.13,0 379.13,-6 379.13,-12 379.13,-12 379.13,-24 379.13,-24 379.13,-30 373.13,-36 367.13,-36" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="342.13" y="-15.2">Revoked</text>
+</g>
+<!-- Issued&#45;&gt;Revoked -->
+<g class="edge" id="edge3">
+<title>Issued-&gt;Revoked</title>
+<path d="M341.55,-82.91C341.38,-77.22 341.21,-70.84 341.13,-65 341.05,-59.01 341.1,-52.58 341.21,-46.49" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="344.72,-46.12 341.47,-36.04 337.72,-45.95 344.72,-46.12" stroke="#8395aa"></polygon>
+<text fill="#aabbd0" font-family="DejaVu Sans" font-size="10.00" text-anchor="middle" x="359.63" y="-57">Thu hồi</text>
+</g>
+<!-- Issued&#45;&gt;Expired -->
+<g class="edge" id="edge4">
+<title>Issued-&gt;Expired</title>
+<path d="M365.46,-82.82C381.5,-71.01 403,-55.18 420.57,-42.24" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="422.86,-44.9 428.84,-36.15 418.71,-39.26 422.86,-44.9" stroke="#8395aa"></polygon>
+<text fill="#aabbd0" font-family="DejaVu Sans" font-size="10.00" text-anchor="middle" x="423.63" y="-57">Hết hạn</text>
+</g>
+<!-- Redeemed&#45;&gt;Issued -->
+<g class="edge" id="edge6">
+<title>Redeemed-&gt;Issued</title>
+<path d="M88.95,-36.05C104.46,-45.94 125.2,-57.81 145.13,-65 196.98,-83.7 260.25,-92.67 300.85,-96.78" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="300.63,-100.27 310.92,-97.75 301.3,-93.31 300.63,-100.27" stroke="#8395aa"></polygon>
+<text fill="#aabbd0" font-family="DejaVu Sans" font-size="10.00" text-anchor="middle" x="240.13" y="-57">Hoàn sử dụng nếu chính sách cho phép</text>
+</g>
+</g>
+</svg>
+</div>
+<table>
+<thead>
+<tr>
+<th>Trạng thái</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Available</td>
+<td>Mã có trong kho, chưa cấp</td>
+</tr>
+<tr>
+<td>Issued</td>
+<td>Đã cấp cho khách hàng</td>
+</tr>
+<tr>
+<td>Redeemed</td>
+<td>Đã sử dụng</td>
+</tr>
+<tr>
+<td>Expired</td>
+<td>Hết hạn</td>
+</tr>
+<tr>
+<td>Revoked</td>
+<td>Đã thu hồi</td>
+</tr>
+</tbody>
+</table>
+<p>Lưu ý: Đây là <strong>state machine đề xuất</strong>, chưa phải bộ trạng thái đã được phê duyệt trong BRD.</p>
+<p>Ngoài ra, trạng thái của chương trình, trạng thái của Voucher và trạng thái của lần phát hành cần tách biệt. Không nên nhồi tất cả vào một trường Status.</p>
+<hr/>
+<h1 id="section-20">PHẦN VI. THIẾT KẾ CÁC ĐỐI TƯỢNG TRÊN ODOO</h1>
+<p>Nếu anh tiếp nhận vai trò BA phần Voucher, anh sẽ bắt đầu phân tích các nhóm dữ liệu sau:</p>
+<table>
+<thead>
+<tr>
+<th>Đối tượng</th>
+<th>Quan hệ</th>
+<th>Mục đích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer</td>
+<td>Master</td>
+<td>Hồ sơ người nhận</td>
+</tr>
+<tr>
+<td>Customer Rank</td>
+<td>Master</td>
+<td>Hạng khách hàng</td>
+</tr>
+<tr>
+<td>Voucher Provider</td>
+<td>Master</td>
+<td>Nhà cung cấp Voucher</td>
+</tr>
+<tr>
+<td>Voucher Program</td>
+<td>Master/Configuration</td>
+<td>Chính sách chương trình</td>
+</tr>
+<tr>
+<td>Voucher Code</td>
+<td>Transaction</td>
+<td>Quản lý từng mã</td>
+</tr>
+<tr>
+<td>Target Audience</td>
+<td>Configuration</td>
+<td>Tập khách hàng mục tiêu</td>
+</tr>
+<tr>
+<td>Issuance Campaign</td>
+<td>Transaction</td>
+<td>Đợt phát hành</td>
+</tr>
+<tr>
+<td>Issuance Line</td>
+<td>Transaction</td>
+<td>Kết quả phát cho từng khách hàng</td>
+</tr>
+<tr>
+<td>Redemption History</td>
+<td>Transaction</td>
+<td>Lịch sử sử dụng, hủy/hoàn</td>
+</tr>
+</tbody>
+</table>
+<div class="diagram"><svg height="281pt" viewbox="0.00 0.00 484.30 280.80" width="484pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(14.4 266.4)">
+<!-- Voucher Provider -->
+<g class="node" id="node1">
+<title>Voucher Provider</title>
+<path d="M116,-252C116,-252 20,-252 20,-252 14,-252 8,-246 8,-240 8,-240 8,-228 8,-228 8,-222 14,-216 20,-216 20,-216 116,-216 116,-216 122,-216 128,-222 128,-228 128,-228 128,-240 128,-240 128,-246 122,-252 116,-252" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="68" y="-231.2">Voucher Provider</text>
+</g>
+<!-- Voucher Program -->
+<g class="node" id="node2">
+<title>Voucher Program</title>
+<path d="M116.5,-180C116.5,-180 19.5,-180 19.5,-180 13.5,-180 7.5,-174 7.5,-168 7.5,-168 7.5,-156 7.5,-156 7.5,-150 13.5,-144 19.5,-144 19.5,-144 116.5,-144 116.5,-144 122.5,-144 128.5,-150 128.5,-156 128.5,-156 128.5,-168 128.5,-168 128.5,-174 122.5,-180 116.5,-180" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="68" y="-159.2">Voucher Program</text>
+</g>
+<!-- Voucher Provider&#45;&gt;Voucher Program -->
+<g class="edge" id="edge1">
+<title>Voucher Provider-&gt;Voucher Program</title>
+<path d="M68,-215.7C68,-207.98 68,-198.71 68,-190.11" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="71.5,-190.1 68,-180.1 64.5,-190.1 71.5,-190.1" stroke="#8395aa"></polygon>
+</g>
+<!-- Voucher Code -->
+<g class="node" id="node3">
+<title>Voucher Code</title>
+<path d="M107,-108C107,-108 29,-108 29,-108 23,-108 17,-102 17,-96 17,-96 17,-84 17,-84 17,-78 23,-72 29,-72 29,-72 107,-72 107,-72 113,-72 119,-78 119,-84 119,-84 119,-96 119,-96 119,-102 113,-108 107,-108" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="68" y="-87.2">Voucher Code</text>
+</g>
+<!-- Voucher Program&#45;&gt;Voucher Code -->
+<g class="edge" id="edge2">
+<title>Voucher Program-&gt;Voucher Code</title>
+<path d="M68,-143.7C68,-135.98 68,-126.71 68,-118.11" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="71.5,-118.1 68,-108.1 64.5,-118.1 71.5,-118.1" stroke="#8395aa"></polygon>
+</g>
+<!-- Issuance Campaign -->
+<g class="node" id="node4">
+<title>Issuance Campaign</title>
+<path d="M265.5,-108C265.5,-108 156.5,-108 156.5,-108 150.5,-108 144.5,-102 144.5,-96 144.5,-96 144.5,-84 144.5,-84 144.5,-78 150.5,-72 156.5,-72 156.5,-72 265.5,-72 265.5,-72 271.5,-72 277.5,-78 277.5,-84 277.5,-84 277.5,-96 277.5,-96 277.5,-102 271.5,-108 265.5,-108" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="211" y="-87.2">Issuance Campaign</text>
+</g>
+<!-- Voucher Program&#45;&gt;Issuance Campaign -->
+<g class="edge" id="edge3">
+<title>Voucher Program-&gt;Issuance Campaign</title>
+<path d="M102.98,-143.88C122.2,-134.47 146.23,-122.71 166.74,-112.67" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="168.44,-115.73 175.88,-108.19 165.36,-109.44 168.44,-115.73" stroke="#8395aa"></polygon>
+</g>
+<!-- Issuance Line -->
+<g class="node" id="node5">
+<title>Issuance Line</title>
+<path d="M250.5,-36C250.5,-36 173.5,-36 173.5,-36 167.5,-36 161.5,-30 161.5,-24 161.5,-24 161.5,-12 161.5,-12 161.5,-6 167.5,0 173.5,0 173.5,0 250.5,0 250.5,0 256.5,0 262.5,-6 262.5,-12 262.5,-12 262.5,-24 262.5,-24 262.5,-30 256.5,-36 250.5,-36" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="212" y="-15.2">Issuance Line</text>
+</g>
+<!-- Voucher Code&#45;&gt;Issuance Line -->
+<g class="edge" id="edge8">
+<title>Voucher Code-&gt;Issuance Line</title>
+<path d="M103.23,-71.88C122.58,-62.47 146.77,-50.71 167.43,-40.67" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="169.17,-43.71 176.64,-36.19 166.11,-37.41 169.17,-43.71" stroke="#8395aa"></polygon>
+</g>
+<!-- Redemption History -->
+<g class="node" id="node9">
+<title>Redemption History</title>
+<path d="M124,-36C124,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 124,0 124,0 130,0 136,-6 136,-12 136,-12 136,-24 136,-24 136,-30 130,-36 124,-36" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="68" y="-15.2">Redemption History</text>
+</g>
+<!-- Voucher Code&#45;&gt;Redemption History -->
+<g class="edge" id="edge9">
+<title>Voucher Code-&gt;Redemption History</title>
+<path d="M68,-71.7C68,-63.98 68,-54.71 68,-46.11" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="71.5,-46.1 68,-36.1 64.5,-46.1 71.5,-46.1" stroke="#8395aa"></polygon>
+</g>
+<!-- Issuance Campaign&#45;&gt;Issuance Line -->
+<g class="edge" id="edge4">
+<title>Issuance Campaign-&gt;Issuance Line</title>
+<path d="M211.25,-71.7C211.36,-63.98 211.49,-54.71 211.61,-46.11" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="215.11,-46.15 211.76,-36.1 208.11,-46.05 215.11,-46.15" stroke="#8395aa"></polygon>
+</g>
+<!-- Customer Rank -->
+<g class="node" id="node6">
+<title>Customer Rank</title>
+<path d="M254.5,-252C254.5,-252 167.5,-252 167.5,-252 161.5,-252 155.5,-246 155.5,-240 155.5,-240 155.5,-228 155.5,-228 155.5,-222 161.5,-216 167.5,-216 167.5,-216 254.5,-216 254.5,-216 260.5,-216 266.5,-222 266.5,-228 266.5,-228 266.5,-240 266.5,-240 266.5,-246 260.5,-252 254.5,-252" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="211" y="-231.2">Customer Rank</text>
+</g>
+<!-- Target Audience -->
+<g class="node" id="node7">
+<title>Target Audience</title>
+<path d="M256.5,-180C256.5,-180 165.5,-180 165.5,-180 159.5,-180 153.5,-174 153.5,-168 153.5,-168 153.5,-156 153.5,-156 153.5,-150 159.5,-144 165.5,-144 165.5,-144 256.5,-144 256.5,-144 262.5,-144 268.5,-150 268.5,-156 268.5,-156 268.5,-168 268.5,-168 268.5,-174 262.5,-180 256.5,-180" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="211" y="-159.2">Target Audience</text>
+</g>
+<!-- Customer Rank&#45;&gt;Target Audience -->
+<g class="edge" id="edge5">
+<title>Customer Rank-&gt;Target Audience</title>
+<path d="M211,-215.7C211,-207.98 211,-198.71 211,-190.11" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="214.5,-190.1 211,-180.1 207.5,-190.1 214.5,-190.1" stroke="#8395aa"></polygon>
+</g>
+<!-- Target Audience&#45;&gt;Issuance Campaign -->
+<g class="edge" id="edge6">
+<title>Target Audience-&gt;Issuance Campaign</title>
+<path d="M211,-143.7C211,-135.98 211,-126.71 211,-118.11" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="214.5,-118.1 211,-108.1 207.5,-118.1 214.5,-118.1" stroke="#8395aa"></polygon>
+</g>
+<!-- Customer &#45; res.partner -->
+<g class="node" id="node8">
+<title>Customer - res.partner</title>
+<path d="M443.5,-108C443.5,-108 314.5,-108 314.5,-108 308.5,-108 302.5,-102 302.5,-96 302.5,-96 302.5,-84 302.5,-84 302.5,-78 308.5,-72 314.5,-72 314.5,-72 443.5,-72 443.5,-72 449.5,-72 455.5,-78 455.5,-84 455.5,-84 455.5,-96 455.5,-96 455.5,-102 449.5,-108 443.5,-108" fill="#102b45" stroke="#47739a"></path>
+<text fill="#d8eaff" font-family="DejaVu Sans" font-size="11.00" text-anchor="middle" x="379" y="-87.2">Customer - res.partner</text>
+</g>
+<!-- Customer &#45; res.partner&#45;&gt;Issuance Line -->
+<g class="edge" id="edge7">
+<title>Customer - res.partner-&gt;Issuance Line</title>
+<path d="M338.15,-71.88C315.22,-62.26 286.42,-50.19 262.13,-40.01" fill="none" stroke="#8395aa"></path>
+<polygon fill="#8395aa" points="263.3,-36.71 252.72,-36.07 260.59,-43.16 263.3,-36.71" stroke="#8395aa"></polygon>
+</g>
+</g>
+</svg>
+</div>
+<p>Đây là mô hình dữ liệu nghiệp vụ sơ bộ, để thực hiện FIT GAP với những model <code>loyalty.*</code> của Odoo trước khi quyết định mở rộng base hay phát triển model mới.</p>
+<hr/>
+<h1 id="section-21">PHẦN VII. FIT GAP – BASE ODOO VS BTMH</h1>
+<table>
+<thead>
+<tr>
+<th>Nghiệp vụ</th>
+<th>Khả năng tận dụng base</th>
+<th>Nhận định sơ bộ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hồ sơ khách hàng</td>
+<td><code>res.partner</code></td>
+<td>FIT + Extend</td>
+</tr>
+<tr>
+<td>Chương trình khuyến mãi</td>
+<td><code>loyalty.program</code></td>
+<td>Partial FIT</td>
+</tr>
+<tr>
+<td>Điều kiện ưu đãi</td>
+<td><code>loyalty.rule</code></td>
+<td>Partial FIT</td>
+</tr>
+<tr>
+<td>Cấu hình quyền lợi</td>
+<td><code>loyalty.reward</code></td>
+<td>Partial FIT</td>
+</tr>
+<tr>
+<td>Quản lý mã Coupon/Gift Card</td>
+<td><code>loyalty.card</code></td>
+<td>Partial FIT</td>
+</tr>
+<tr>
+<td>Phân hạng theo công thức BTMH</td>
+<td>Chưa có logic đặc thù BTMH</td>
+<td>GAP</td>
+</tr>
+<tr>
+<td>Kho mã Voucher đối tác</td>
+<td>Cơ chế riêng</td>
+<td>GAP</td>
+</tr>
+<tr>
+<td>Phát hành theo tập khách hàng và lịch</td>
+<td>Cần mở rộng</td>
+<td>GAP</td>
+</tr>
+<tr>
+<td>Retry, thu hồi theo đợt phát</td>
+<td>Cần mở rộng</td>
+<td>GAP</td>
+</tr>
+<tr>
+<td>Adapter Multi-Partner</td>
+<td>Tích hợp đặc thù</td>
+<td>GAP</td>
+</tr>
+<tr>
+<td>API Ví quà Mobile App</td>
+<td>Tích hợp đặc thù</td>
+<td>GAP</td>
+</tr>
+<tr>
+<td>Cổng CRM xác nhận sử dụng</td>
+<td>Cần xây dựng</td>
+<td>GAP</td>
+</tr>
+<tr>
+<td>Push Notification qua App</td>
+<td>Cần tích hợp</td>
+<td>GAP</td>
+</tr>
+<tr>
+<td>Báo cáo nghiệp vụ Voucher</td>
+<td>Cần tùy chỉnh</td>
+<td>GAP</td>
+</tr>
+</tbody>
+</table>
+<p>Anh <strong>không khuyên em chốt model custom ngay bây giờ</strong>. Cần cùng Dev mở sandbox Odoo 19, kiểm tra Loyalty base có thể tái sử dụng những phần nào và liệu chúng có phù hợp với kiến trúc CRM tách biệt ERP/POS hay không.</p>
+<hr/>
+<h1 id="section-22">PHẦN VIII. PHẠM VI CẦN GIỮ CHẶT</h1>
+<h3>Trong Phase 1</h3>
+<ul>
+<li>Quản lý chương trình Voucher.</li>
+<li>Quản lý kho mã, import Excel/CSV.</li>
+<li>Lọc khách hàng theo hạng.</li>
+<li>Phát hành ngay hoặc theo lịch.</li>
+<li>Retry và thu hồi Voucher.</li>
+<li>API Ví quà.</li>
+<li>QR Code hoặc mã Voucher.</li>
+<li>Xác nhận sử dụng qua cổng CRM.</li>
+<li>Hủy/hoàn sử dụng.</li>
+<li>Push Notification cơ bản.</li>
+<li>Báo cáo phát hành và sử dụng.</li>
+<li>Framework Multi-Partner.</li>
+</ul>
+<h3>Ngoài Phase 1 hoặc thực hiện sau Go-live</h3>
+<ul>
+<li>Tích điểm và đổi điểm.</li>
+<li>CRM bán buôn.</li>
+<li>Khiếu nại và CSKH.</li>
+<li>Tổng đài.</li>
+<li>CDP.</li>
+<li>Phân nhóm khách hàng tự động.</li>
+<li>Áp dụng Voucher trực tiếp tại Checkout App.</li>
+<li>Tích hợp POS/Odoo ERP để xác nhận sử dụng Voucher.</li>
+</ul>
+<p>API đối tác đầu tiên là hạng mục có điều kiện, không nên coi là yêu cầu bắt buộc Go-live nếu nhà cung cấp và tài liệu API chưa được chốt.</p>
+<hr/>
+<h1 id="section-23">PHẦN IX. TIMELINE EM CẦN QUAN TÂM</h1>
+<p>Theo sheet <strong>Timeline theo chức năng</strong>, các mốc dành riêng cho Voucher là:</p>
+<table>
+<thead>
+<tr>
+<th>Công việc</th>
+<th>Deadline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BA Voucher</td>
+<td>19/12/2026</td>
+</tr>
+<tr>
+<td>Phát triển Voucher và API</td>
+<td>25/12/2026</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>29/12/2026</td>
+</tr>
+<tr>
+<td>Đào tạo và HDSD</td>
+<td>30/12/2026</td>
+</tr>
+<tr>
+<td>UAT</td>
+<td>04/01/2027</td>
+</tr>
+<tr>
+<td>Go-live CRM</td>
+<td>06/01/2027</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Có sự không đồng nhất giữa các sheet:</strong></p>
+<ul>
+<li>Timeline tổng thể đặt deadline hoàn thành M01–M05 vào 22–23/12, trong khi Timeline theo chức năng đặt deadline Dev vào 25/12.</li>
+<li>Milestone ghi nhiều hạng mục chưa triển khai, trong khi Timeline chi tiết có một số đầu việc đã Done.</li>
+<li>Biên bản họp 10/12 ghi mốc tích hợp CRM – App đối với thông tin khách hàng là 15/01/2027, sau mốc Go-live CRM.</li>
+</ul>
+<p>Em cần xác nhận lại baseline tiến độ với PM, không tự coi tất cả các sheet là tiến độ thực tế đã thống nhất.</p>
+<hr/>
+<h1 id="section-24">PHẦN X. ĐÁNH GIÁ ĐỘ KHÓ</h1>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Độ khó</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quản lý danh mục chương trình</td>
+<td>4/10</td>
+</tr>
+<tr>
+<td>Kho mã Voucher</td>
+<td>6/10</td>
+</tr>
+<tr>
+<td>Điều kiện và tập khách hàng</td>
+<td>7/10</td>
+</tr>
+<tr>
+<td>Phát hành và Retry</td>
+<td>8/10</td>
+</tr>
+<tr>
+<td>API Ví quà</td>
+<td>7/10</td>
+</tr>
+<tr>
+<td>Xác nhận, hủy/hoàn sử dụng</td>
+<td>9/10</td>
+</tr>
+<tr>
+<td>Multi-Partner Integration</td>
+<td>9/10</td>
+</tr>
+<tr>
+<td>Báo cáo</td>
+<td>5/10</td>
+</tr>
+<tr>
+<td><strong>Tổng thể</strong></td>
+<td><strong>8/10</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Đây không đơn thuần là một module CRUD quản lý Voucher. Nó là một hệ thống quản lý vòng đời quyền lợi khách hàng, có giao dịch, điều kiện nghiệp vụ và tích hợp đa hệ thống.</p>
+<p>So với CENNOS mà em đã làm, BTMH Voucher có ít tầng tổ chức và phân quyền dữ liệu hơn, nhưng khó ở tính nhất quán của giao dịch, chống cấp trùng, chống sử dụng trùng và đồng bộ trạng thái giữa CRM, App, cửa hàng và đối tác.</p>
+<p><strong>Việc tiếp theo em cần làm:</strong> lấy tài liệu <strong>BTMH_BRD_Hệ thống voucher đa kênh</strong>, tài liệu này được dẫn link SharePoint ngay trong workbook nhưng anh chưa có nội dung gốc để đọc. Timeline mới cho biết phạm vi công việc, chưa đủ để xác định toàn bộ Business Rules và viết FS chính thức.</p>
+<p>Có BRD đó rồi, anh sẽ bóc cho em từng M01–M07 xuống đến mức <strong>màn hình, trường dữ liệu, action button, validation, state transition, use case và API</strong>, để em có thể triển khai trực tiếp với Dev.</p>
+</main><script>const links=[...document.querySelectorAll('aside a')];document.querySelector('#search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();links.forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(q));});document.querySelector('#theme').onclick=()=>document.body.classList.toggle('light');document.querySelector('#menu').onclick=()=>{if(innerWidth<=800)document.body.classList.toggle('show');else document.body.classList.toggle('hide')};links.forEach(a=>a.onclick=()=>document.body.classList.remove('show'));addEventListener('scroll',()=>{let active=links[0];for(const a of links){if(document.querySelector(a.getAttribute('href')).getBoundingClientRect().top<=100)active=a;}links.forEach(a=>a.classList.toggle('active',a===active));});</script><script>const scoreTable=document.querySelector('#section-24').nextElementSibling;scoreTable.querySelectorAll('tbody tr').forEach((r,i)=>{const c=r.cells[1],m=c.textContent.match(/(\d+)\/10/);if(!m)return;c.classList.add('scorecell');const b=document.createElement('div');b.className='scoretrack';b.setAttribute('aria-hidden','true');const f=document.createElement('div');f.className='scorefill';f.style.width=(Number(m[1])*10)+'%';b.append(f);c.append(b);if(i===scoreTable.tBodies[0].rows.length-1)r.classList.add('scoretotal');});</script></body></html>
