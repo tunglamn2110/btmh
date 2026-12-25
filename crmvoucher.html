@@ -83,7 +83,7 @@ body.pt-annot-open{padding-right:380px}
 .o_notebook .tab-pane:not(.active){display:none}
 </style></head>
 <body class="o_web_client">
-<div id="pt-bar"><b>CRM Voucher · Bảo Tín Mạnh Hải</b><span class="muted">CRM Voucher · Phase 1 · V35 (đối chiếu BRD Voucher đa kênh, CTKM T9–T11/2026, scheme catalog) · 25/12/2026</span><span class="sp"></span>
+<div id="pt-bar"><b>CRM Voucher · Bảo Tín Mạnh Hải</b><span class="muted">CRM Voucher · Phase 1 · V36 (chỉnh giao diện theo chuẩn Odoo 19; nội dung như V35) · 25/12/2026</span><span class="sp"></span>
 <button data-go="__home">Tổng quan</button><button id="pt-transfer">Transfer nghiệp vụ</button><button id="pt-prev" title="Màn trước (←)">‹</button><select id="pt-sel"></select><button id="pt-next" title="Màn sau (→)">›</button>
 <span class="ph" id="pt-phase"></span><button class="on" id="pt-v35" title="Bật hoặc tắt tô vàng phần bổ sung V35">Tô sáng V35</button><button id="pt-v34" title="Bật hoặc tắt tô vàng phần bổ sung V34">Tô sáng V34</button><button id="pt-v33" title="Bật hoặc tắt tô vàng phần sửa theo góp ý">Tô sáng V33</button><button class="on" id="pt-mk">Viền customize</button><button id="pt-ann">Chú giải</button></div>
 <div id="pt-stage"></div>
@@ -1399,8 +1399,9 @@ function s012(){
   cellAfter('Số tiền giảm','Minh chứng đính kèm',ro('<i class="fa fa-paperclip"></i> anh_the_cu_dan_MH002.jpg'),'12h');
 }
 function s014(){
-  cellAfter('Khóa nhận diện','Khóa nhận diện (bổ sung)',sel(['Số điện thoại, dự phòng CCCD','CCCD','Tài khoản App (User ID)','Số điện thoại, dự phòng Mã khách hàng CRM'],'Số điện thoại, dự phòng CCCD'),'14a');
-  cellAfter('Khóa nhận diện (bổ sung)','Cột tùy chọn trong tệp',ro('Hạng thẻ, Mã voucher đích danh'),'14b');
+  {const l=[...st.querySelectorAll('.o_wrap_label')].find(x=>lbl(x)==='Khóa nhận diện');const c=l&&l.nextElementSibling,sl=c&&c.querySelector('select');
+   if(sl&&!sl.dataset.v35){sl.dataset.v35=1;sl.innerHTML=['Số điện thoại, dự phòng CCCD','CCCD','Tài khoản App (User ID)','Số điện thoại, dự phòng Mã khách hàng CRM'].map(x=>'<option>'+x+'</option>').join('');l.classList.add('v35-chg');c.classList.add('v35-chg');l.insertAdjacentHTML('beforeend',TAG)}}
+  cellAfter('Khóa nhận diện','Cột tùy chọn trong tệp',ro('Hạng thẻ, Mã voucher đích danh'),'14b');
   cellAfter('Cột tùy chọn trong tệp','Chỉ phát cho khách đã đồng ý xử lý dữ liệu cá nhân',ro('<input type="checkbox" checked disabled> Có (dòng chưa đồng ý báo lỗi "Chưa có Consent_DLCN")'),'14c');
 }
 function s016(){
@@ -1489,6 +1490,61 @@ function run(){const r=route();
   if(r==='MU-VC-009'||r==='MU-VC-007')s009();if(r==='MU-VC-012')s012();if(r==='MU-VC-014')s014();if(r==='MU-VC-016')s016();if(r==='MU-VC-017')s017();if(r==='MU-VC-023')s023();}
 let tm;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(run,90)}).observe(st,{childList:true,subtree:true});
 window.addEventListener('hashchange',()=>setTimeout(run,300));setTimeout(run,400);
+})();
+</script><script id="v36-js">(()=>{
+const st=document.getElementById('pt-stage');
+const M2O=['Đối tác','Nhà cung cấp','Nhà cung cấp (kho mã đối tác)','Mẫu tin','Sản phẩm tặng','Chương trình','Khách hàng','Cửa hàng','Lô mã đối tác'];
+const WIDE=/^(Khung giờ|Kênh gửi tin|Loại minh chứng|Không cấp nếu|Loại giao dịch được cấp|Chỉ dùng vào các ngày)/;
+const lbl=f=>(f.querySelector('label')?.childNodes[0]?.textContent||'').trim();
+function fix(){
+  if(!st)return;
+  /* 1. Control panel: Mới + breadcrumb + icon lưu / bỏ thay đổi */
+  const mb=st.querySelector('.o_control_panel_main_buttons');
+  if(mb&&!mb.dataset.v36){mb.dataset.v36=1;
+    const bs=[...mb.querySelectorAll('button')].filter(b=>/^(Lưu|Hủy)$/.test(b.textContent.trim()));
+    if(bs.length){bs.forEach(b=>b.remove());
+      const act=st.querySelector('.o_control_panel_breadcrumbs_actions');
+      const s=document.createElement('span');s.className='o_form_status_indicator';
+      s.innerHTML='<button class="btn o_form_button_save" title="Lưu thủ công"><i class="fa fa-cloud-upload fa-fw"></i></button><button class="btn o_form_button_cancel" title="Hủy bỏ thay đổi"><i class="fa fa-undo fa-fw"></i></button>';
+      (act||mb.parentElement).after(s);}}
+  /* 2. chatter */
+  st.querySelectorAll('.o-mail-Chatter-topbar button, .o_ChatterTopbar button, button').forEach(b=>{if(b.textContent.trim()==='Gửi tin'&&!b.querySelector('*'))b.textContent='Gửi tin nhắn'});
+  /* 3. many2many trong header: dùng widget thẻ như Kênh sử dụng */
+  const tagCell=[...st.querySelectorAll('.o_wrap_label')].find(x=>x.textContent.includes('Kênh sử dụng'));
+  ['Kênh phát hành','Khu vực áp dụng'].forEach(k=>{
+    const l=[...st.querySelectorAll('.o_wrap_label')].find(x=>x.textContent.replace(/V3\d/g,'').trim().startsWith(k));
+    if(!l||!tagCell)return;const c=l.nextElementSibling;if(!c||c.dataset.v36)return;
+    const boxes=[...c.querySelectorAll('label')];if(!boxes.length||!c.querySelector('input[type=checkbox]'))return;
+    const on=boxes.filter(b=>b.querySelector('input').checked).map(b=>b.textContent.trim()),off=boxes.filter(b=>!b.querySelector('input').checked).map(b=>b.textContent.trim());
+    c.dataset.v36=1;
+    const draw=()=>{c.innerHTML='<div class="d-flex align-items-center"><div class="o_field_widget o_field_many2many_tags"><div class="o_field_tags d-inline-flex flex-wrap gap-1 mw-100 o_tags_input o_input"><div class="v11-tags">'+on.map(v=>'<span>'+v+' <button type="button" data-v="'+v+'">×</button></span>').join('')+'<select><option value="">Chọn...</option>'+off.map(v=>'<option>'+v+'</option>').join('')+'</select></div></div></div></div>';
+      c.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;on.splice(on.indexOf(v),1);off.push(v);draw()});
+      c.querySelector('select').onchange=e=>{const v=e.target.value;if(!v)return;off.splice(off.indexOf(v),1);on.push(v);draw()}};
+    draw();});
+  /* 4. trường trong tab */
+  st.querySelectorAll('.tab-pane .v30-field').forEach(f=>{
+    const k=lbl(f);
+    if(WIDE.test(k)||f.querySelector('.v30-tags'))f.classList.add('v36-wide');
+    const s=f.querySelector(':scope > select');
+    if(s&&M2O.includes(k)&&!f.dataset.v36){f.dataset.v36=1;const w=document.createElement('div');w.className='v36-m2o';s.before(w);w.append(s);
+      const go=document.createElement('button');go.type='button';go.className='btn o_external_button';go.title='Mở bản ghi';go.innerHTML='<i class="fa fa-arrow-right"></i>';w.append(go);
+      const upd=()=>{go.style.visibility=/^(Không có|Chọn)/.test(s.value)?'hidden':'visible'};upd();s.addEventListener('change',upd);}
+  });
+  /* 5. one2many: nút xóa dòng là thùng rác, dòng thêm mới */
+  st.querySelectorAll('td:last-child > button, td:last-child > a').forEach(b=>{if(b.textContent.trim()==='×'&&!b.children.length){b.innerHTML='<i class="fa fa-trash-o"></i>';b.classList.add('v36-trash');b.title='Xóa dòng'}});
+  st.querySelectorAll('.tab-pane button').forEach(b=>{const t=b.textContent.trim();
+    if(t==='+ Quy tắc')b.textContent='Quy tắc mới';else if(t==='+ Nhóm')b.textContent='Thêm nhánh';
+    else if(t.startsWith('Nạp ví dụ Bảng 1'))b.remove();});
+  /* 6. trường ngày: lịch như Odoo */
+  st.querySelectorAll('input[placeholder="dd/mm/yyyy"]').forEach(inp=>{if(!inp.dataset.v33cal&&window.v33&&window.v33.calendar){try{window.v33.calendar(inp,null)}catch(e){}}});
+  /* cây điều kiện: xóa quy tắc bằng thùng rác như domain editor */
+  st.querySelectorAll('.v30-leaf > button, .v30-tree button').forEach(b=>{if(b.textContent.trim()==='×'&&!b.children.length&&!b.closest('.v30-chip')){b.innerHTML='<i class="fa fa-trash-o"></i>';b.classList.add('v36-trash');b.title='Xóa quy tắc'}});
+  /* 7. Màn 012: mã đã cấp phải có khách hàng */
+  if(location.hash==='#MU-VC-012'){const l=[...st.querySelectorAll('.o_wrap_label')].find(x=>x.textContent.trim().startsWith('Khách hàng'));
+    const sl=l&&l.nextElementSibling.querySelector('select');if(sl&&!sl.value){sl.value='Phạm Minh Đức';const h=sl.parentElement.querySelector('input[type=hidden]');if(h)h.value='Phạm Minh Đức'}}
+}
+let tm;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(fix,40)}).observe(st,{childList:true,subtree:true});
+window.addEventListener('hashchange',()=>setTimeout(fix,350));setTimeout(fix,500);
 })();
 </script><script>(()=>{let demo=false;const $=id=>document.getElementById(id);function load(name,isDemo){demo=isDemo;$('vc-empty').hidden=true;$('vc-map').hidden=false;$('vc-test').hidden=false;$('vc-commit').hidden=false;$('vc-commit').disabled=true;$('vc-filename').textContent=name;$('vc-result').textContent='';$('vc-fields').innerHTML=['Mã voucher','Giá trị','Hạn sử dụng','Ghi chú'].map((x,i)=>`<tr><td>${x}<br><small class="text-muted">${['GX200-A7KQ','200000','2027-01-31',''][i]}</small></td><td><select class="form-select">${['Không nhập','Mã voucher','Giá trị','Hạn sử dụng','Ghi chú'].map(y=>`<option ${x===y?'selected':''}>${y}</option>`).join('')}</select></td><td></td></tr>`).join('');}document.addEventListener('click',e=>{let id=e.target.id;if(id==='vc-upload')$('vc-file').click();if(id==='vc-demo')load('MaVoucher_GoXoai_200K.xlsx (dữ liệu minh họa)',true);if(id==='vc-test'){if(!demo){$('vc-result').textContent='Prototype chưa đọc nội dung Excel/CSV thực tế. Dùng tệp minh họa để review validation.';return;}$('vc-result').innerHTML='<div class="alert alert-danger">Kiểm thử: 1.996 dòng hợp lệ, 4 dòng lỗi. Sửa lỗi trước khi nhập lại.</div><table class="table"><tr><th>Dòng</th><th>Mã</th><th>Lỗi</th></tr><tr><td>15</td><td>GX200-A7KQ</td><td>Trùng dòng 9</td></tr><tr><td>208</td><td>TET27-8K3QX7MA</td><td>Đã tồn tại trên CRM</td></tr><tr><td>731</td><td>GX200 B19</td><td>Sai định dạng</td></tr><tr><td>1402</td><td>GX200-C88M</td><td>Sai giá trị</td></tr></table><button class="btn btn-secondary" id="vc-errors">Tải tệp lỗi</button><p class="text-muted">Quy tắc nhập một phần cần xác nhận; mặc định demo chặn nhập khi có lỗi.</p>';}if(id==='vc-errors'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffDòng,Mã,Lỗi\n15,GX200-A7KQ,Trùng dòng 9\n208,TET27-8K3QX7MA,Đã tồn tại\n731,GX200 B19,Sai định dạng\n1402,GX200-C88M,Sai giá trị'],{type:'text/csv;charset=utf-8'}));a.download='voucher_errors.csv';a.click();}});document.addEventListener('change',e=>{if(e.target.id==='vc-file'&&e.target.files.length)load(e.target.files[0].name,false);});})();</script><script>document.getElementById("pt-transfer").onclick=()=>{document.querySelector('#pt-bar [data-go="__home"]').click();setTimeout(()=>document.getElementById("voucher-transfer")?.scrollIntoView({block:"start"}),150)};</script><script>(()=>{
 const stage=document.getElementById('pt-stage'), $=(q,r=stage)=>r.querySelector(q), $$=(q,r=stage)=>[...r.querySelectorAll(q)], route=()=>location.hash.slice(1), go=x=>{if(route()===x){stage.querySelector('.live-marker')?.remove();window.dispatchEvent(new HashChangeEvent('hashchange'));}else location.hash=x}, form=()=>/^MU-VC-00[2-8]$/.test(route()), fmt=n=>Number(n||0).toLocaleString('vi-VN'), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), rows=(r)=>$$('tbody tr.o_data_row',r), cells=r=>[...r.cells].map(c=>c.textContent.trim());
@@ -1670,7 +1726,7 @@ function reward35(a,s){
  if(s.rewardMode===SKU35){field35(a,'Tệp danh sách mã hàng và mức giảm',input(s.skuFile,v=>s.skuFile=v));htab35(a,['Mã hàng','Tên','Mức giảm'],[['NVT180012','Nhẫn vàng tây 18K','30%'],['DCVT140031','Dây chuyền vàng tây 14K','15%'],['PT24K0007','Trang sức phong thủy 24K','3%']]);note35(a,'Mỗi mã hàng một mức giảm, nạp bằng tệp do Merchandise duyệt (CT ưu đãi theo danh mục tháng 10: 3%–30%). Mã trùng hoặc không có trên CoreERP bị báo lỗi khi nạp.')}
  if(s.reward==='Mã dự thưởng'){field35(a,'Giá trị đơn cho mỗi mã dự thưởng (đ)',moneyInput(s.luckyPer,v=>s.luckyPer=v));fieldN35(a,'Số mã dự thưởng tối đa mỗi đơn',s,'luckyMax',1);field35(a,'Gửi mã cho khách',input(s.luckySend,v=>s.luckySend=v));field35(a,'Trang tra cứu mã dự thưởng',input(s.luckyLookup,v=>s.luckyLookup=v));field35(a,'Ngày quay số',input(s.luckyDraw,v=>s.luckyDraw=v));note35(a,'CT "Mua vàng trúng vàng": từ 3 triệu nhận 1 mã, mỗi 3 triệu thêm 1 mã, tối đa 100 mã; áp dụng mọi sản phẩm kể cả tích lũy; mã cấp tự động sau đơn thành công. Khách không nhận được ZNS thì tra theo trang tra cứu hoặc lịch sử đơn.')}
  if(s.reward==='Voucher đối tác (Urbox, Got It)'){fieldS35(a,'Nhà cung cấp',s,'pvVendor',['Urbox','Got It','Phúc Long','Starbucks']);grid35(a,['Nhóm sản phẩm','Giá trị sau giảm từ (đ)','Mệnh giá e-voucher (đ)'],s.pvRules,x=>[sel(['Tất cả sản phẩm',...G7,'Charm 24K'],x.grp,v=>x.grp=v),moneyInput(x.from,v=>x.from=v),moneyInput(x.val,v=>x.val=v)],()=>({grp:'Trang sức vàng tây',from:'',val:''}));fieldN35(a,'Số e-voucher tối đa mỗi đơn',s,'pvMax',1);fieldC35(a,'In e-voucher kèm hóa đơn (mỗi mã một trang)',s,'pvPrint');note35(a,'Ví dụ CT tháng 11: hóa đơn vàng tây sau giảm Black Friday từ 3 triệu nhận Urbox 50.000 đ, từ 6 triệu nhận 100.000 đ; tại TP.HCM mỗi nhóm (Charm 24K, KGBG, Vàng tích lũy) một mã, tối đa 3 mã. Mã lấy từ kho mã đối tác ở tab Kho mã.')}
- if(s.reward==='Quà tặng hiện vật (QTK)'){grid35(a,['Mã quà tặng (QTK)','Số suất mỗi cửa hàng/ngày','Điều kiện nhận'],s.qtk,x=>[input(x.sku,v=>x.sku=v),input(x.day,v=>x.day=v,'number',0),input(x.cond,v=>x.cond=v)],()=>({sku:'',day:'',cond:''}));fieldS35(a,'Xuất quà',s,'qtkOut',['Tự tạo phiếu xuất quà tặng (QTK) cùng hóa đơn, trừ tồn tại cửa hàng','Tư vấn viên xuất tay trên CoreERP']);fieldS35(a,'Chặn nhận trùng',s,'qtkDup',['Mỗi hóa đơn một phần, không tách hóa đơn','Mỗi khách một phần toàn chương trình (theo SĐT/CCCD)','Không chặn']);fieldC35(a,'Kết thúc khi hết quà tại cửa hàng',s,'qtkEnd');note35(a,'Móc khóa vàng 20/10, hộp hoa hồng (từ 3 triệu), Golden Charm Bear (13 CH TP.HCM), sổ tích lũy VSĐV (check-in Google Map + mua hàng, 1 sổ mỗi khách). Tồn quà lấy từ kho QTK trên CoreERP [CẦN XÁC NHẬN cách đồng bộ tồn].')}
+ if(s.reward==='Quà tặng hiện vật (QTK)'){grid35(a,['Mã quà tặng (QTK)','Số suất mỗi cửa hàng/ngày','Điều kiện tặng'],s.qtk,x=>[input(x.sku,v=>x.sku=v),input(x.day,v=>x.day=v,'number',0),input(x.cond,v=>x.cond=v)],()=>({sku:'',day:'',cond:''}));fieldS35(a,'Xuất quà',s,'qtkOut',['Tự tạo phiếu xuất quà tặng (QTK) cùng hóa đơn, trừ tồn tại cửa hàng','Tư vấn viên xuất tay trên CoreERP']);fieldS35(a,'Chặn nhận trùng',s,'qtkDup',['Mỗi hóa đơn một phần, không tách hóa đơn','Mỗi khách một phần toàn chương trình (theo SĐT/CCCD)','Không chặn']);fieldC35(a,'Kết thúc khi hết quà tại cửa hàng',s,'qtkEnd');note35(a,'Móc khóa vàng 20/10, hộp hoa hồng (từ 3 triệu), Golden Charm Bear (13 CH TP.HCM), sổ tích lũy VSĐV (check-in Google Map + mua hàng, 1 sổ mỗi khách). Tồn quà lấy từ kho QTK trên CoreERP [CẦN XÁC NHẬN cách đồng bộ tồn].')}
  if(s.reward==='Mua X tặng Y'){fieldN35(a,'Số lượng mua (X)',s,'bxgyX',1);fieldN35(a,'Số lượng tặng (Y)',s,'bxgyY',1);fieldN35(a,'Số món tặng tối đa mỗi đơn',s,'bxgyMax',0)}
  if(s.reward==='Đồng giá tiền công'){field35(a,'Tiền công đồng giá (đ)',moneyInput(s.laborFix,v=>s.laborFix=v));field35(a,'Áp dụng khi tiền công bán từ (đ)',moneyInput(s.laborMin,v=>s.laborMin=v))}
  if(['Giảm số tiền','Giảm phần trăm'].includes(s.reward)){fieldS35(a,'Cách trừ tiền trên hóa đơn',s,'deduct',['Toàn đơn, phân bổ theo tỷ lệ giá trị từng dòng','Chỉ trên các dòng hàng khớp phạm vi']);fieldS35(a,'Khi giá trị voucher lớn hơn tiền hàng',s,'leftover',['Không hoàn phần chưa dùng hết; thiếu thì khách bù','Giữ phần còn lại cho lần sau']);fieldC35(a,'Không quy đổi thành tiền mặt',s,'noCash')}
@@ -1709,11 +1765,11 @@ function init35(){let grp=document.createElement('select');grp.className='o_inpu
 let renderedPane=null;
 function drawPane(){let c=cp(),p=$('.o_form_sheet .tab-pane');if(!c||!p||!/^MU-VC-00[2-7]$/.test(route()))return;let s=c.v30||(c.v30=defaults(c));{const D=D34();for(const k in D)if(!(k in s))s[k]=D[k]}{const D=D35();for(const k in D)if(!(k in s))s[k]=D[k]}p.replaceChildren();p.dataset.v30='1';renderedPane=p;let r=route(),method=headerControl('Cách phát hành')?.value,conditional=headerControl('Hình thức cấp voucher')?.value!=='Cấp phổ thông';c.comboEnabled=method==='Tích lũy combo';c.combo=s.combo;c.comboDays=+s.comboDays;
 if(r==='MU-VC-002'||r==='MU-VC-006'){
- let a=section(p,'Ưu đãi');mark35(fieldS(a,'Hình thức ưu đãi',s,'reward',['Giảm số tiền','Giảm phần trăm','Tặng sản phẩm','Mã dự thưởng','Voucher đối tác (Urbox, Got It)','Quà tặng hiện vật (QTK)','Mua X tặng Y','Đồng giá tiền công'],true));mark34(fieldS(a,'Cách xác định mức ưu đãi',s,'rewardMode',['Mức cố định','Theo bậc thang',U34,SKU35],true));if(s.rewardMode==='Mức cố định'){if(s.reward==='Giảm số tiền')field(a,'Số tiền giảm (đ)',moneyInput(s.amount,v=>s.amount=v));if(s.reward==='Giảm phần trăm')fieldN(a,'Tỷ lệ giảm (%)',s,'rate',0.01);if(s.reward==='Tặng sản phẩm'){fieldS(a,'Sản phẩm tặng',s,'gift',['Chọn…',...masters['Sản phẩm đích danh']]);fieldN(a,'Số lượng tặng',s,'giftQty',1)}}if(s.reward==='Giảm phần trăm')field(a,'Số tiền giảm tối đa (đ)',moneyInput(s.cap,v=>s.cap=v));fieldS(a,'Đối tượng được sử dụng',s,'owner',['Khách hàng được cấp','Bất kỳ người giữ mã']);if(s.rewardMode===U34)unit34(a,s);reward35(a,s);
+ let a=section(p,'Ưu đãi');mark35(fieldS(a,'Hình thức ưu đãi',s,'reward',['Giảm số tiền','Giảm phần trăm','Tặng sản phẩm','Mã dự thưởng','Voucher đối tác (Urbox, Got It)','Quà tặng hiện vật (QTK)','Mua X tặng Y','Đồng giá tiền công'],true));{const MO=s.reward==='Giảm số tiền'?['Mức cố định','Theo bậc thang',U34,SKU35]:s.reward==='Giảm phần trăm'?['Mức cố định','Theo bậc thang',SKU35]:s.reward==='Tặng sản phẩm'?['Mức cố định','Theo bậc thang']:null;if(!MO||!MO.includes(s.rewardMode))s.rewardMode='Mức cố định';if(MO)mark34(fieldS(a,'Cách xác định mức ưu đãi',s,'rewardMode',MO,true))}if(s.rewardMode==='Mức cố định'){if(s.reward==='Giảm số tiền')field(a,'Số tiền giảm (đ)',moneyInput(s.amount,v=>s.amount=v));if(s.reward==='Giảm phần trăm')fieldN(a,'Tỷ lệ giảm (%)',s,'rate',0.01);if(s.reward==='Tặng sản phẩm'){fieldS(a,'Sản phẩm tặng',s,'gift',['Chọn…',...masters['Sản phẩm đích danh']]);fieldN(a,'Số lượng tặng',s,'giftQty',1)}}if(s.reward==='Giảm phần trăm')field(a,'Số tiền giảm tối đa (đ)',moneyInput(s.cap,v=>s.cap=v));fieldS(a,'Đối tượng được sử dụng',s,'owner',['Khách hàng được cấp','Bất kỳ người giữ mã']);if(s.rewardMode===U34)unit34(a,s);reward35(a,s);
  if(s.rewardMode==='Theo bậc thang'){let b=section(p,'Bậc thang ưu đãi');fieldS(b,'Xác định bậc theo',s,'tierBasis',['Giá trị hàng hóa','Số lượng hàng hóa','Tiền công chế tác'],true);let quantity=s.tierBasis==='Số lượng hàng hóa';grid(b,['Nhóm sản phẩm',quantity?'Số lượng từ':'Giá trị từ',quantity?'Số lượng đến':'Giá trị đến',s.reward==='Giảm phần trăm'?'Tỷ lệ giảm (%)':s.reward==='Tặng sản phẩm'?'Sản phẩm tặng / SL':'Mức ưu đãi (đ)'],s.tiers,x=>{let reward=s.reward==='Tặng sản phẩm'?document.createElement('div'):input(x.amount,v=>x.amount=v,'number',0);if(s.reward==='Tặng sản phẩm')reward.append(sel(['Chọn…',...masters['Sản phẩm đích danh']],x.gift,v=>x.gift=v),input(x.qty||1,v=>x.qty=v,'number',1));return [sel(['Tất cả sản phẩm',...masters['Nhóm sản phẩm']],x.group,v=>x.group=v),input(x[quantity?'qfrom':'from'],v=>x[quantity?'qfrom':'from']=v,'number'),input(x[quantity?'qto':'to'],v=>x[quantity?'qto':'to']=v,'number'),reward]},()=>({group:'Tất cả sản phẩm',from:'',to:'',qfrom:'',qto:'',amount:''}));note(b,'Chọn một mức ưu đãi cao nhất, không cộng các bậc. Ngưỡng trên bỏ trống: không giới hạn; quy tắc ranh giới cần xác nhận.');tier35(b,s)}
  let b=section(p,s.reward==='Tặng sản phẩm'?'Phạm vi hàng hóa áp dụng':'Phạm vi hàng hóa được giảm');fieldS(b,'Phạm vi áp dụng',s,'scopeMode',['Tất cả hàng hóa','Hàng hóa theo cấu hình'],true);if(s.scopeMode!=='Tất cả hàng hóa')grid(b,['Áp dụng theo','Hình thức','Đối tượng áp dụng'],s.scope,(x,i,refresh)=>[sel(['Nhóm sản phẩm','Sản phẩm đích danh','Bộ sưu tập','Bộ sản phẩm (đủ bộ)','Dòng sản phẩm','Hàm lượng vàng','Danh sách mã hàng (nạp tệp)'],x.p,v=>{x.p=v;x.v=[];refresh()}),sel(['Áp dụng','Loại trừ'],x.op,v=>x.op=v),tags(masters[x.p],x.v,v=>x.v=v)],()=>({p:'Nhóm sản phẩm',op:'Áp dụng',v:[]}));
  note34(b,'Phạm vi có thêm Bộ sưu tập và Bộ sản phẩm (đủ bộ); dùng Loại trừ cho Tứ Phương Tụ Lộc KGB Collection (CTKM 5). Nhóm sản phẩm hiển thị theo 7 danh mục.');note35(b,'V35: 7 nhóm sản phẩm lấy theo BRD mục IV.1; phạm vi thêm Dòng sản phẩm (KGB, KGBG, TKC, Charm 24K, nhẫn cưới...), Hàm lượng vàng và Danh sách mã hàng nạp tệp.');if(s.reward==='Tặng sản phẩm')gift34(p,s);partner34(p,s);apply34(p,s);use35(p,s);let u=section(p,'Điều kiện sử dụng');fieldS(u,'Cơ sở tính giá trị',s,'useBasis',basis);treeRoot(u,s.useTree,[['Điều kiện sử dụng',use],['Lịch sử khách hàng',[HIST2]]],true);
- let n=section(p,'Thông báo voucher');fieldC(n,'Thông báo khi cấp voucher',s,'notify',true);if(s.notify){field(n,'Kênh thông báo',text('Customer App (Push)'));notify34(n,s);notify35(n,s)}fieldC(n,'Nhắc voucher sắp hết hạn',s,'remind',true);if(s.remind){grid(n,['Thời gian nhắc trước','Đơn vị'],s.reminders,x=>[input(x.n,v=>x.n=v,'number',1),sel(['Ngày','Giờ'],x.u,v=>x.u=v)],()=>({n:7,u:'Ngày'}));remind34(n,s)}
+ let n=section(p,'Thông báo voucher');fieldC(n,'Thông báo khi cấp voucher',s,'notify',true);if(s.notify){notify34(n,s);notify35(n,s)}fieldC(n,'Nhắc voucher sắp hết hạn',s,'remind',true);if(s.remind){grid(n,['Thời gian nhắc trước','Đơn vị'],s.reminders,x=>[input(x.n,v=>x.n=v,'number',1),sel(['Ngày','Giờ'],x.u,v=>x.u=v)],()=>({n:7,u:'Ngày'}));remind34(n,s)}
 }
 if(r==='MU-VC-003'){
  if(!conditional&&method!=='Tích lũy combo'){note(p,'Cấp phổ thông: không xét điều kiện nhận voucher. Điều kiện sử dụng vẫn áp dụng.');return}
@@ -1852,4 +1908,40 @@ body.v35-hl .v35-banner{display:block}
 .v35-home td,.v35-home th{font-size:12.5px;vertical-align:top}
 .v35-home .ok{color:#1b7a3d;font-weight:700}.v35-home .add{color:#8a5a00;font-weight:700}.v35-home .out{color:#8a1f1f;font-weight:700}
 .v35-kpi{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}.v35-kpi>div{border:1px solid #e3d48a;border-radius:4px;padding:6px 10px;min-width:150px;background:#fffdf0}.v35-kpi b{display:block;font-size:16px}
+</style><style id="v36-css">/* V36 – chỉnh giao diện theo chuẩn Odoo 18/19 */
+/* tab: 2 cột như <group><group/><group/></group> */
+.tab-pane .v30-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;align-items:start}
+.tab-pane .v30-section>*{grid-column:1/-1}
+.tab-pane .v30-section>.v30-field{grid-column:auto;max-width:none;grid-template-columns:minmax(140px,42%) minmax(0,1fr);margin:6px 0}
+.tab-pane .v30-section>.v30-field.v36-wide{grid-column:1/-1;grid-template-columns:minmax(140px,20%) minmax(0,1fr)}
+.v30-field>label,.v30-field label:first-child{font-weight:500!important;color:#212529}
+.v30-note{color:#6c757d;font-size:13px;margin:4px 0 8px}
+/* many2many_tags: thẻ và ô nhập cùng một dòng */
+.v30-tags{flex-wrap:wrap;gap:4px;border-bottom:1px solid #ccc;padding-bottom:2px}
+.v30-tags>div{display:contents}
+.v30-tags select.o_input{border:0!important;flex:1;min-width:90px;appearance:none;-webkit-appearance:none;background:transparent;color:#6c757d}
+.v30-chip{display:inline-flex;align-items:center;gap:2px;background:#e9ecef;border-radius:10px;padding:0 6px;font-size:12px;line-height:20px}
+.v30-chip .v30-link{padding:0 2px;font-size:12px;color:#6c757d}
+/* many2one: ô nhập, mũi tên mở bản ghi */
+.v36-m2o{position:relative;display:flex;align-items:center}
+.v36-m2o select{appearance:none;-webkit-appearance:none;padding-right:44px!important}
+.v36-m2o:after{content:"\f0d7";font-family:FontAwesome;position:absolute;right:26px;color:#6c757d;font-size:12px;pointer-events:none}
+.v36-m2o .o_external_button{position:absolute;right:0;padding:0 4px;color:#6c757d;border:0;background:none}
+/* one2many: danh sách sửa trực tiếp */
+.v30-table table thead th{background:#fff;font-weight:600;border-bottom:1px solid #adb5bd;color:#212529}
+.v30-table table td{vertical-align:middle;border-bottom:1px solid #dee2e6}
+.v30-table td .o_input,.v30-table td input,.v30-table td select{border:0!important;background:transparent;appearance:none;-webkit-appearance:none;padding:4px 2px}
+.v30-table tr:hover td .o_input,.v30-table tr:hover td input,.v30-table tr:hover td select,.v30-table td :focus{border-bottom:1px solid #adb5bd!important}
+.v30-table td .v36-trash{color:#6c757d}
+.v30-table td .v36-trash:hover{color:#a51d2d}
+.v30-table+.v30-link,.v36-addline{display:block;padding:6px 8px;border-bottom:1px solid #dee2e6;text-decoration:none}
+/* nút lưu, bỏ thay đổi trong breadcrumb (Odoo 17+) */
+.o_form_status_indicator{display:inline-flex;gap:2px;margin-left:6px}
+.o_form_status_indicator .btn{padding:0 4px;color:#495057;border:0}
+.o_form_status_indicator .o_form_button_save{color:#a51d2d}
+.fa-undo:before{content:"\f0e2"}.fa-arrow-right:before{content:"\f061"}.fa-camera:before{content:"\f030"}.fa-trash-o:before{content:"\f014"}
+.v30-section .v30-tags select.o_input,.v30-table .v30-tags select.o_input{width:auto!important;flex:1 1 120px;min-width:120px}
+.v30-tags{display:flex!important;flex-wrap:wrap!important}
+.v30-table+.v30-link,.v30-table+button.v30-link{text-align:left!important;width:100%;padding-left:8px}
+.o_dialog .modal{background:rgba(0,0,0,.5)!important}
 </style></body></html>
